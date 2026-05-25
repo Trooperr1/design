@@ -3,1044 +3,820 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AURUM - Luxury Restaurant Brand Identity</title>
+    <title>AURUM &mdash; Brand Identity Guidelines</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Montserrat:wght@100;200;300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@200;300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
     <style>
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
         :root {
-            --gold: #C9A96E;
-            --gold-light: #D4BC8B;
-            --gold-pale: #E8D5B0;
-            --gold-dark: #A8853C;
-            --gold-deep: #8B6914;
-            --black: #050505;
-            --black-soft: #0E0E0E;
-            --black-card: #0A0A0A;
-            --charcoal: #1A1A1A;
-            --charcoal-light: #252525;
-            --cream: #F5F0E8;
-            --cream-dark: #E8DFD0;
-            --white: #FAFAFA;
-            --burgundy: #5C1A26;
-            --olive: #3E4D33;
+            --gold: #B8956A;
+            --gold-light: #CBAD85;
+            --gold-pale: #DCC9A6;
+            --gold-dark: #96723F;
+            --black: #111111;
+            --black-deep: #0A0A0A;
+            --gray-900: #1A1A1A;
+            --gray-800: #222222;
+            --gray-700: #333333;
+            --gray-600: #555555;
+            --gray-500: #777777;
+            --gray-400: #999999;
+            --gray-300: #BBBBBB;
+            --gray-200: #DDDDDD;
+            --gray-100: #EEEEEE;
+            --cream: #F6F2EC;
+            --cream-dark: #EDE6DA;
+            --white: #FFFFFF;
+            --burgundy: #5A1E2B;
+            --forest: #2E3B28;
+            --navy: #1C2333;
+            --page-bg: #FAFAF8;
+            --section-gap: 0;
         }
 
         html { scroll-behavior: smooth; }
 
         body {
-            font-family: 'Montserrat', sans-serif;
-            background: var(--black);
-            color: var(--cream);
-            overflow-x: hidden;
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--page-bg);
+            color: var(--black);
             -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
         }
 
         ::selection {
-            background: rgba(201, 169, 110, 0.3);
+            background: var(--gold);
+            color: var(--white);
+        }
+
+        /* ═══════════════════════════════════
+           LAYOUT SYSTEM
+        ═══════════════════════════════════ */
+
+        .page {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .spread {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 100vh;
+        }
+
+        .spread-full {
+            grid-column: 1 / -1;
+        }
+
+        .panel {
+            padding: 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+
+        .panel-dark {
+            background: var(--black);
             color: var(--cream);
         }
 
-        /* ══════════════════════════════════════════
-           GLOBAL UTILITIES
-        ══════════════════════════════════════════ */
+        .panel-cream {
+            background: var(--cream);
+            color: var(--black);
+        }
 
-        .section-label {
-            font-size: 9px;
-            letter-spacing: 8px;
+        .panel-white {
+            background: var(--white);
+            color: var(--black);
+        }
+
+        .panel-gold {
+            background: var(--gold);
+            color: var(--white);
+        }
+
+        .divider {
+            width: 100%;
+            height: 1px;
+            background: var(--gray-200);
+        }
+
+        .divider-dark {
+            background: rgba(255,255,255,0.08);
+        }
+
+        .tag {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 4px;
             text-transform: uppercase;
             color: var(--gold);
+            margin-bottom: 24px;
+        }
+
+        .tag-dark {
+            color: var(--gold-light);
+        }
+
+        .tag-muted {
+            color: var(--gray-400);
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', 'Georgia', serif;
             font-weight: 400;
-            display: inline-flex;
-            align-items: center;
-            gap: 16px;
-            margin-bottom: 20px;
         }
 
-        .section-label::before {
-            content: '';
-            width: 40px;
-            height: 0.5px;
-            background: var(--gold);
-        }
-
-        .section-number {
-            font-family: 'Playfair Display', serif;
-            font-size: 200px;
-            font-weight: 300;
-            background: linear-gradient(180deg, rgba(201,169,110,0.06) 0%, transparent 80%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            position: absolute;
-            top: 60px;
-            right: 60px;
+        .heading-xl {
+            font-size: 80px;
             line-height: 1;
-            pointer-events: none;
-            user-select: none;
+            letter-spacing: -1px;
         }
 
-        h2 {
-            font-family: 'Cormorant Garamond', serif;
-            font-weight: 300;
-            font-size: 52px;
+        .heading-lg {
+            font-size: 48px;
             line-height: 1.15;
-            margin-bottom: 28px;
             letter-spacing: -0.5px;
         }
 
-        h3 {
-            font-family: 'Cormorant Garamond', serif;
-            font-weight: 400;
-            font-size: 30px;
-            margin-bottom: 16px;
+        .heading-md {
+            font-size: 32px;
+            line-height: 1.3;
         }
 
-        p.desc {
-            font-weight: 200;
-            font-size: 15px;
-            line-height: 2;
-            color: rgba(245,240,232,0.55);
-            max-width: 520px;
-            letter-spacing: 0.3px;
+        .heading-sm {
+            font-size: 24px;
+            line-height: 1.4;
         }
 
-        section {
-            min-height: 100vh;
-            padding: 140px 100px;
-            position: relative;
-            overflow: hidden;
+        .body-text {
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            font-weight: 300;
+            line-height: 1.9;
+            color: var(--gray-600);
+            max-width: 480px;
         }
 
-        /* ══════════════════════════════════════════
-           ANIMATIONS
-        ══════════════════════════════════════════ */
-
-        @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(50px); }
-            to { opacity: 1; transform: translateY(0); }
+        .body-text-light {
+            color: rgba(246,242,236,0.5);
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
-        @keyframes shimmer {
-            0% { background-position: -200% center; }
-            100% { background-position: 200% center; }
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-12px); }
-        }
-
-        @keyframes pulse-glow {
-            0%, 100% { box-shadow: 0 0 40px rgba(201,169,110,0.08); }
-            50% { box-shadow: 0 0 80px rgba(201,169,110,0.15); }
-        }
-
-        @keyframes rotate-slow {
-            from { transform: translate(-50%, -50%) rotate(0deg); }
-            to { transform: translate(-50%, -50%) rotate(360deg); }
-        }
-
-        @keyframes border-draw {
-            from { stroke-dashoffset: 1000; }
-            to { stroke-dashoffset: 0; }
-        }
-
-        @keyframes letter-spacing-in {
-            from { letter-spacing: 40px; opacity: 0; }
-            to { letter-spacing: 20px; opacity: 1; }
-        }
-
-        @keyframes gold-glow {
-            0%, 100% { text-shadow: 0 0 20px rgba(201,169,110,0.1); }
-            50% { text-shadow: 0 0 60px rgba(201,169,110,0.25), 0 0 120px rgba(201,169,110,0.08); }
-        }
-
-        .reveal {
-            opacity: 0;
-            transform: translateY(60px);
-            transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .reveal.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .reveal-delay-1 { transition-delay: 0.15s; }
-        .reveal-delay-2 { transition-delay: 0.3s; }
-        .reveal-delay-3 { transition-delay: 0.45s; }
-        .reveal-delay-4 { transition-delay: 0.6s; }
-
-        /* ══════════════════════════════════════════
-           PRELOADER
-        ══════════════════════════════════════════ */
-
-        .preloader {
-            position: fixed;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: var(--black);
-            z-index: 10000;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-direction: column;
-            transition: opacity 0.8s ease, visibility 0.8s ease;
-        }
-
-        .preloader.done {
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
-        }
-
-        .preloader-logo {
-            font-family: 'Playfair Display', serif;
-            font-size: 48px;
-            letter-spacing: 16px;
-            text-transform: uppercase;
-            background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-pale), var(--gold), var(--gold-dark));
-            background-size: 200% 100%;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            animation: shimmer 2s ease infinite;
-        }
-
-        .preloader-line {
-            width: 60px;
-            height: 1px;
-            background: var(--gold);
-            margin-top: 20px;
-            transform-origin: left;
-            animation: loadLine 1.8s ease forwards;
-        }
-
-        @keyframes loadLine {
-            0% { transform: scaleX(0); }
-            100% { transform: scaleX(1); }
-        }
-
-        /* ══════════════════════════════════════════
-           NAVIGATION
-        ══════════════════════════════════════════ */
-
-        nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            z-index: 9000;
-            padding: 28px 60px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        nav.scrolled {
-            padding: 16px 60px;
-            background: rgba(5,5,5,0.95);
-            backdrop-filter: blur(30px);
-            border-bottom: 1px solid rgba(201,169,110,0.06);
-        }
-
-        .nav-logo {
-            font-family: 'Playfair Display', serif;
-            font-size: 16px;
-            letter-spacing: 8px;
-            text-transform: uppercase;
-            background: linear-gradient(135deg, var(--gold), var(--gold-pale));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 44px;
-            list-style: none;
-        }
-
-        .nav-links a {
-            color: rgba(245,240,232,0.4);
-            text-decoration: none;
+        .caption {
             font-size: 10px;
+            font-weight: 500;
             letter-spacing: 3px;
             text-transform: uppercase;
-            font-weight: 300;
-            transition: color 0.4s;
-            position: relative;
+            color: var(--gray-400);
         }
 
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: -4px;
-            left: 0;
-            width: 0;
-            height: 0.5px;
-            background: var(--gold);
-            transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        .caption-light {
+            color: rgba(246,242,236,0.25);
         }
 
-        .nav-links a:hover { color: var(--gold); }
-        .nav-links a:hover::after { width: 100%; }
+        .spacer-sm { height: 16px; }
+        .spacer-md { height: 32px; }
+        .spacer-lg { height: 48px; }
+        .spacer-xl { height: 80px; }
 
-        /* ══════════════════════════════════════════
-           HERO
-        ══════════════════════════════════════════ */
+        /* ═══════════════════════════════════
+           COVER
+        ═══════════════════════════════════ */
 
-        .hero {
+        .cover {
             height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            position: relative;
-            background: var(--black);
-        }
-
-        .hero-particles {
-            position: absolute;
-            top: 0; left: 0; right: 0; bottom: 0;
-            overflow: hidden;
-            pointer-events: none;
-        }
-
-        .particle {
-            position: absolute;
-            width: 2px;
-            height: 2px;
-            background: var(--gold);
-            border-radius: 50%;
-            opacity: 0;
-            animation: particleFade 4s ease-in-out infinite;
-        }
-
-        @keyframes particleFade {
-            0% { opacity: 0; transform: translateY(0); }
-            50% { opacity: 0.6; }
-            100% { opacity: 0; transform: translateY(-100px); }
-        }
-
-        .hero-radial {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 800px;
-            height: 800px;
-            background: radial-gradient(circle, rgba(201,169,110,0.04) 0%, transparent 60%);
-            border-radius: 50%;
-            pointer-events: none;
-        }
-
-        .hero-ring {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            border: 0.5px solid rgba(201,169,110,0.06);
-            border-radius: 50%;
-            animation: rotate-slow 60s linear infinite;
-            pointer-events: none;
-        }
-
-        .hero-ring-1 { width: 500px; height: 500px; margin: -250px 0 0 -250px; }
-        .hero-ring-2 { width: 650px; height: 650px; margin: -325px 0 0 -325px; animation-duration: 80s; animation-direction: reverse; }
-        .hero-ring-3 { width: 800px; height: 800px; margin: -400px 0 0 -400px; animation-duration: 100s; }
-
-        .hero-border {
-            position: absolute;
-            top: 50px; left: 50px; right: 50px; bottom: 50px;
-            pointer-events: none;
-        }
-
-        .hero-border-line {
-            position: absolute;
-            background: rgba(201,169,110,0.12);
-        }
-
-        .hbl-top { top: 0; left: 40px; right: 40px; height: 0.5px; }
-        .hbl-bottom { bottom: 0; left: 40px; right: 40px; height: 0.5px; }
-        .hbl-left { left: 0; top: 40px; bottom: 40px; width: 0.5px; }
-        .hbl-right { right: 0; top: 40px; bottom: 40px; width: 0.5px; }
-
-        .hero-corner {
-            position: absolute;
-            width: 40px;
-            height: 40px;
-        }
-
-        .hero-corner::before, .hero-corner::after {
-            content: '';
-            position: absolute;
-            background: var(--gold);
-        }
-
-        .hc-tl { top: 0; left: 0; }
-        .hc-tl::before { top: 0; left: 0; width: 40px; height: 0.5px; }
-        .hc-tl::after { top: 0; left: 0; width: 0.5px; height: 40px; }
-
-        .hc-tr { top: 0; right: 0; }
-        .hc-tr::before { top: 0; right: 0; width: 40px; height: 0.5px; }
-        .hc-tr::after { top: 0; right: 0; width: 0.5px; height: 40px; }
-
-        .hc-bl { bottom: 0; left: 0; }
-        .hc-bl::before { bottom: 0; left: 0; width: 40px; height: 0.5px; }
-        .hc-bl::after { bottom: 0; left: 0; width: 0.5px; height: 40px; }
-
-        .hc-br { bottom: 0; right: 0; }
-        .hc-br::before { bottom: 0; right: 0; width: 40px; height: 0.5px; }
-        .hc-br::after { bottom: 0; right: 0; width: 0.5px; height: 40px; }
-
-        .hero-content {
-            position: relative;
-            z-index: 2;
-        }
-
-        .hero-ornament {
-            margin: 0 auto 50px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 16px;
-        }
-
-        .hero-ornament-line {
-            width: 50px;
-            height: 0.5px;
-            background: linear-gradient(90deg, transparent, var(--gold));
-        }
-
-        .hero-ornament-line:last-child {
-            background: linear-gradient(90deg, var(--gold), transparent);
-        }
-
-        .hero-ornament-diamond {
-            width: 8px;
-            height: 8px;
-            border: 0.5px solid var(--gold);
-            transform: rotate(45deg);
-            position: relative;
-        }
-
-        .hero-ornament-diamond::before {
-            content: '';
-            position: absolute;
-            top: 2px; left: 2px; right: 2px; bottom: 2px;
-            background: var(--gold);
-            opacity: 0.3;
-        }
-
-        .hero-pre {
-            font-size: 10px;
-            letter-spacing: 10px;
-            text-transform: uppercase;
-            color: rgba(201,169,110,0.6);
-            margin-bottom: 40px;
-            font-weight: 300;
-            animation: fadeIn 1s ease 0.5s both;
-        }
-
-        .hero h1 {
-            font-family: 'Playfair Display', serif;
-            font-size: 110px;
-            text-transform: uppercase;
-            line-height: 1;
-            margin-bottom: 16px;
-            font-weight: 400;
-            background: linear-gradient(135deg, var(--gold-pale) 0%, var(--gold) 30%, var(--gold-dark) 60%, var(--gold) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            animation: letter-spacing-in 1.5s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
-        }
-
-        .hero-tagline {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 24px;
-            font-style: italic;
-            font-weight: 300;
-            color: var(--gold-light);
-            letter-spacing: 6px;
-            margin-bottom: 60px;
-            animation: fadeIn 1s ease 1s both;
-        }
-
-        .hero-divider {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 20px;
-            margin-bottom: 30px;
-            animation: fadeIn 1s ease 1.2s both;
-        }
-
-        .hero-divider span {
-            width: 80px;
-            height: 0.5px;
-            background: linear-gradient(90deg, transparent, rgba(201,169,110,0.4), transparent);
-        }
-
-        .hero-divider-dot {
-            width: 4px;
-            height: 4px;
-            background: var(--gold);
-            border-radius: 50%;
-            opacity: 0.5;
-        }
-
-        .hero-sub {
-            font-size: 10px;
-            letter-spacing: 5px;
-            text-transform: uppercase;
-            font-weight: 200;
-            color: rgba(245,240,232,0.25);
-            animation: fadeIn 1s ease 1.4s both;
-        }
-
-        .hero-scroll {
-            position: absolute;
-            bottom: 60px;
-            left: 50%;
-            transform: translateX(-50%);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 10px;
-            animation: fadeIn 1s ease 2s both;
-        }
-
-        .hero-scroll span {
-            font-size: 8px;
-            letter-spacing: 4px;
-            text-transform: uppercase;
-            color: rgba(245,240,232,0.2);
-            font-weight: 300;
-        }
-
-        .scroll-line {
-            width: 0.5px;
-            height: 40px;
-            background: linear-gradient(180deg, var(--gold), transparent);
-            animation: float 2s ease-in-out infinite;
-        }
-
-        /* ══════════════════════════════════════════
-           BRAND STORY
-        ══════════════════════════════════════════ */
-
-        .brand-story {
             background: var(--black);
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 100px;
-            align-items: center;
+            position: relative;
         }
 
-        .brand-visual {
-            height: 600px;
-            position: relative;
+        .cover-left {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 80px;
+            border-right: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .cover-right {
             display: flex;
             align-items: center;
             justify-content: center;
-        }
-
-        .brand-visual-frame {
-            width: 100%;
-            height: 100%;
-            position: absolute;
-            top: 0; left: 0;
-        }
-
-        .brand-visual-frame::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: linear-gradient(135deg, var(--charcoal) 0%, var(--black-soft) 100%);
-            border: 0.5px solid rgba(201,169,110,0.12);
-        }
-
-        .brand-visual-frame::after {
-            content: '';
-            position: absolute;
-            top: 20px; left: 20px; right: 20px; bottom: 20px;
-            border: 0.5px solid rgba(201,169,110,0.06);
-        }
-
-        .brand-visual-inner {
             position: relative;
-            z-index: 2;
-            text-align: center;
+            overflow: hidden;
         }
 
-        .bv-monogram {
-            font-family: 'Playfair Display', serif;
-            font-size: 240px;
-            font-weight: 400;
-            line-height: 1;
-            background: linear-gradient(180deg, rgba(201,169,110,0.12) 0%, rgba(201,169,110,0.02) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -55%);
-        }
-
-        .bv-logo {
-            font-family: 'Playfair Display', serif;
-            font-size: 52px;
-            letter-spacing: 14px;
-            text-transform: uppercase;
-            background: linear-gradient(135deg, var(--gold-pale), var(--gold), var(--gold-dark));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            display: block;
-            margin-bottom: 14px;
-        }
-
-        .bv-ornament {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            margin-bottom: 14px;
-        }
-
-        .bv-ornament-line {
-            width: 30px;
-            height: 0.5px;
-            background: var(--gold);
-            opacity: 0.5;
-        }
-
-        .bv-ornament-diamond {
-            width: 5px;
-            height: 5px;
-            border: 0.5px solid var(--gold);
-            transform: rotate(45deg);
-            opacity: 0.6;
-        }
-
-        .bv-sub {
-            font-size: 9px;
-            letter-spacing: 10px;
-            text-transform: uppercase;
-            color: var(--gold-light);
-            font-weight: 300;
-            opacity: 0.7;
-        }
-
-        .bv-glow {
+        .cover-right::before {
+            content: '';
             position: absolute;
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            width: 300px;
-            height: 300px;
-            background: radial-gradient(circle, rgba(201,169,110,0.06) 0%, transparent 70%);
-            border-radius: 50%;
-            animation: pulse-glow 4s ease-in-out infinite;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(184,149,106,0.06) 0%, transparent 70%);
         }
 
-        .brand-text .brand-quote {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 28px;
-            font-style: italic;
-            font-weight: 300;
+        .cover-logo {
+            text-align: center;
+        }
+
+        .cover-logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 72px;
+            letter-spacing: 18px;
+            text-transform: uppercase;
+            color: var(--cream);
+        }
+
+        .cover-logo-line {
+            width: 40px;
+            height: 1px;
+            background: var(--gold);
+            margin: 18px auto;
+        }
+
+        .cover-logo-sub {
+            font-family: 'Inter', sans-serif;
+            font-size: 9px;
+            letter-spacing: 8px;
+            text-transform: uppercase;
             color: var(--gold-light);
-            line-height: 1.6;
-            margin-top: 40px;
-            padding-left: 24px;
-            border-left: 1px solid rgba(201,169,110,0.2);
+            font-weight: 400;
         }
 
-        /* ══════════════════════════════════════════
-           COLOR PALETTE
-        ══════════════════════════════════════════ */
-
-        .palette-section {
-            background: var(--black-soft);
+        .cover-title {
+            font-family: 'Inter', sans-serif;
+            font-size: 11px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--gold);
+            font-weight: 400;
+            margin-bottom: 40px;
         }
 
-        .palette-main {
+        .cover-heading {
+            font-family: 'Playfair Display', serif;
+            font-size: 56px;
+            color: var(--cream);
+            line-height: 1.15;
+            margin-bottom: 30px;
+            letter-spacing: -0.5px;
+        }
+
+        .cover-desc {
+            font-size: 14px;
+            font-weight: 300;
+            line-height: 1.9;
+            color: rgba(246,242,236,0.4);
+            max-width: 400px;
+            margin-bottom: 60px;
+        }
+
+        .cover-meta {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            max-width: 400px;
+        }
+
+        .cover-meta-item {
+            border-top: 1px solid rgba(255,255,255,0.08);
+            padding-top: 14px;
+        }
+
+        .cover-meta-label {
+            font-size: 9px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: rgba(246,242,236,0.25);
+            font-weight: 400;
+            margin-bottom: 6px;
+        }
+
+        .cover-meta-value {
+            font-size: 13px;
+            color: var(--cream);
+            font-weight: 300;
+        }
+
+        /* ═══════════════════════════════════
+           TABLE OF CONTENTS
+        ═══════════════════════════════════ */
+
+        .toc {
+            background: var(--white);
+            padding: 100px 80px;
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 80px;
+            min-height: 60vh;
+            align-items: start;
+        }
+
+        .toc-title {
+            position: sticky;
+            top: 100px;
+        }
+
+        .toc-list {
+            list-style: none;
+            max-width: 500px;
+        }
+
+        .toc-item {
+            display: flex;
+            align-items: baseline;
+            padding: 22px 0;
+            border-bottom: 1px solid var(--gray-100);
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .toc-item:hover { color: var(--gold); }
+
+        .toc-item:hover .toc-num { color: var(--gold); }
+
+        .toc-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 14px;
+            color: var(--gray-300);
+            width: 50px;
+            flex-shrink: 0;
+            transition: color 0.3s;
+        }
+
+        .toc-label {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            flex: 1;
+        }
+
+        .toc-page {
+            font-size: 12px;
+            color: var(--gray-400);
+            font-weight: 300;
+        }
+
+        /* ═══════════════════════════════════
+           01 — BRAND OVERVIEW
+        ═══════════════════════════════════ */
+
+        .overview-visual {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gray-900);
+            position: relative;
+        }
+
+        .overview-logo-display {
+            text-align: center;
+        }
+
+        .overview-logo-main {
+            font-family: 'Playfair Display', serif;
+            font-size: 64px;
+            letter-spacing: 16px;
+            text-transform: uppercase;
+            color: var(--gold);
+        }
+
+        .overview-logo-divider {
+            width: 32px;
+            height: 1px;
+            background: var(--gold);
+            margin: 16px auto;
+            opacity: 0.6;
+        }
+
+        .overview-logo-tag {
+            font-size: 9px;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            color: var(--gold-light);
+            font-weight: 400;
+            opacity: 0.6;
+        }
+
+        .overview-monogram {
+            position: absolute;
+            font-family: 'Playfair Display', serif;
+            font-size: 300px;
+            color: rgba(184,149,106,0.03);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            line-height: 1;
+        }
+
+        .brand-values {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 48px;
+        }
+
+        .brand-value {
+            border-top: 1px solid var(--gray-200);
+            padding-top: 20px;
+        }
+
+        .brand-value h4 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .brand-value p {
+            font-size: 13px;
+            font-weight: 300;
+            line-height: 1.8;
+            color: var(--gray-500);
+        }
+
+        /* ═══════════════════════════════════
+           02 — COLOR PALETTE
+        ═══════════════════════════════════ */
+
+        .color-section {
+            background: var(--white);
+            padding: 100px 80px;
+        }
+
+        .color-header {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            margin-bottom: 70px;
+        }
+
+        .color-primary-row {
             display: grid;
             grid-template-columns: 2fr 1fr 1fr;
-            gap: 2px;
-            margin-top: 70px;
-            height: 360px;
+            gap: 4px;
+            margin-bottom: 4px;
         }
 
-        .palette-swatch {
+        .color-swatch {
             position: relative;
             overflow: hidden;
-            cursor: default;
-            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: transform 0.4s;
         }
 
-        .palette-swatch:hover { transform: scale(1.02); z-index: 2; }
+        .color-swatch-tall { height: 300px; }
+        .color-swatch-short { height: 120px; }
 
-        .palette-swatch-info {
+        .color-swatch-meta {
             position: absolute;
             bottom: 0;
             left: 0;
             right: 0;
-            padding: 24px 28px;
-            background: linear-gradient(transparent, rgba(0,0,0,0.6));
+            padding: 20px 24px;
         }
 
-        .palette-swatch-name {
-            font-size: 13px;
-            letter-spacing: 4px;
+        .color-swatch-name {
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 2px;
             text-transform: uppercase;
-            font-weight: 400;
-            color: var(--cream);
             margin-bottom: 4px;
         }
 
-        .palette-swatch-hex {
+        .color-swatch-data {
             font-size: 11px;
-            font-weight: 200;
-            color: rgba(245,240,232,0.5);
-            letter-spacing: 1px;
-        }
-
-        .palette-swatch-light .palette-swatch-info { background: linear-gradient(transparent, rgba(0,0,0,0.2)); }
-        .palette-swatch-light .palette-swatch-name { color: var(--black); }
-        .palette-swatch-light .palette-swatch-hex { color: rgba(10,10,10,0.5); }
-
-        .palette-secondary {
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 2px;
-            margin-top: 2px;
-            height: 140px;
-        }
-
-        .palette-secondary .palette-swatch-info { padding: 16px 20px; }
-        .palette-secondary .palette-swatch-name { font-size: 10px; letter-spacing: 3px; }
-        .palette-secondary .palette-swatch-hex { font-size: 10px; }
-
-        /* ══════════════════════════════════════════
-           TYPOGRAPHY
-        ══════════════════════════════════════════ */
-
-        .typo-section { background: var(--black); }
-
-        .typo-showcase {
-            margin-top: 80px;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 40px;
-        }
-
-        .typo-card {
-            padding: 60px 50px;
-            background: var(--black-card);
-            border: 0.5px solid rgba(201,169,110,0.08);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .typo-card::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0;
-            width: 100%;
-            height: 1px;
-            background: linear-gradient(90deg, var(--gold), transparent);
-            opacity: 0.4;
-        }
-
-        .typo-role {
-            font-size: 9px;
-            letter-spacing: 5px;
-            text-transform: uppercase;
-            color: var(--gold);
-            font-weight: 400;
-            margin-bottom: 40px;
-        }
-
-        .typo-large {
-            font-size: 72px;
-            line-height: 1;
-            color: var(--cream);
-            margin-bottom: 30px;
-        }
-
-        .typo-large.playfair {
-            font-family: 'Playfair Display', serif;
-            font-weight: 400;
-        }
-
-        .typo-large.cormorant {
-            font-family: 'Cormorant Garamond', serif;
             font-weight: 300;
-            font-size: 66px;
-        }
-
-        .typo-alphabet {
-            font-size: 13px;
-            line-height: 2.2;
-            color: rgba(245,240,232,0.3);
-            font-weight: 300;
-            letter-spacing: 2px;
-            margin-bottom: 30px;
-        }
-
-        .typo-weights {
-            display: flex;
-            gap: 32px;
-            padding-top: 30px;
-            border-top: 0.5px solid rgba(201,169,110,0.06);
-        }
-
-        .typo-weight-item {
-            text-align: center;
-        }
-
-        .typo-weight-char {
-            font-size: 36px;
-            color: var(--cream);
-            margin-bottom: 8px;
-            display: block;
-        }
-
-        .typo-weight-name {
-            font-size: 8px;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            color: rgba(245,240,232,0.3);
-            font-weight: 300;
-        }
-
-        .typo-scale {
-            margin-top: 40px;
-            grid-column: 1 / -1;
-            padding: 60px 50px;
-            background: var(--black-card);
-            border: 0.5px solid rgba(201,169,110,0.08);
-        }
-
-        .typo-scale-row {
-            display: flex;
-            align-items: baseline;
-            padding: 16px 0;
-            border-bottom: 0.5px solid rgba(201,169,110,0.04);
-        }
-
-        .typo-scale-label {
-            width: 140px;
-            flex-shrink: 0;
-            font-size: 9px;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            color: rgba(201,169,110,0.4);
-            font-weight: 300;
-        }
-
-        .typo-scale-sample {
-            font-family: 'Playfair Display', serif;
-            color: var(--cream);
-        }
-
-        /* ══════════════════════════════════════════
-           LOGO SYSTEM
-        ══════════════════════════════════════════ */
-
-        .logo-section { background: var(--black-soft); }
-
-        .logo-primary {
-            margin-top: 70px;
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 24px;
-        }
-
-        .logo-variant {
-            aspect-ratio: 16/10;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            overflow: hidden;
-            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.6s ease;
-        }
-
-        .logo-variant:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 30px 80px rgba(0,0,0,0.4);
-        }
-
-        .logo-variant::before {
-            content: '';
-            position: absolute;
-            top: 16px; left: 16px; right: 16px; bottom: 16px;
-            border: 0.5px solid rgba(255,255,255,0.05);
-            pointer-events: none;
-        }
-
-        .lv-dark {
-            background: var(--black);
-            border: 0.5px solid rgba(201,169,110,0.1);
-        }
-
-        .lv-cream {
-            background: var(--cream);
-            border: 0.5px solid rgba(10,10,10,0.08);
-        }
-
-        .lv-gold-bg {
-            background: linear-gradient(135deg, var(--gold-deep) 0%, var(--gold) 50%, var(--gold-dark) 100%);
-        }
-
-        .lv-text {
-            font-family: 'Playfair Display', serif;
-            font-size: 40px;
-            letter-spacing: 14px;
-            text-transform: uppercase;
-            font-weight: 400;
-        }
-
-        .lv-orn {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin: 12px 0;
-        }
-
-        .lv-orn-line {
-            width: 24px;
-            height: 0.5px;
-        }
-
-        .lv-orn-diamond {
-            width: 5px;
-            height: 5px;
-            transform: rotate(45deg);
-            border-width: 0.5px;
-            border-style: solid;
-        }
-
-        .lv-sub {
-            font-size: 8px;
-            letter-spacing: 8px;
-            text-transform: uppercase;
-            font-weight: 300;
-        }
-
-        .lv-label {
-            position: absolute;
-            bottom: 12px;
-            font-size: 8px;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            font-weight: 300;
-        }
-
-        .lv-dark .lv-text { background: linear-gradient(135deg, var(--gold-pale), var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-        .lv-dark .lv-orn-line { background: var(--gold); opacity: 0.5; }
-        .lv-dark .lv-orn-diamond { border-color: var(--gold); opacity: 0.5; }
-        .lv-dark .lv-sub { color: var(--gold-light); opacity: 0.6; }
-        .lv-dark .lv-label { color: rgba(245,240,232,0.2); }
-
-        .lv-cream .lv-text { color: var(--black); }
-        .lv-cream .lv-orn-line { background: var(--black); opacity: 0.2; }
-        .lv-cream .lv-orn-diamond { border-color: var(--black); opacity: 0.2; }
-        .lv-cream .lv-sub { color: var(--charcoal); opacity: 0.5; }
-        .lv-cream .lv-label { color: rgba(10,10,10,0.2); }
-        .lv-cream::before { border-color: rgba(10,10,10,0.05); }
-
-        .lv-gold-bg .lv-text { color: var(--white); text-shadow: 0 2px 10px rgba(0,0,0,0.2); }
-        .lv-gold-bg .lv-orn-line { background: var(--white); opacity: 0.5; }
-        .lv-gold-bg .lv-orn-diamond { border-color: var(--white); opacity: 0.5; }
-        .lv-gold-bg .lv-sub { color: rgba(255,255,255,0.7); }
-        .lv-gold-bg .lv-label { color: rgba(255,255,255,0.3); }
-        .lv-gold-bg::before { border-color: rgba(255,255,255,0.1); }
-
-        .logo-submarks {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 24px;
-            margin-top: 24px;
-        }
-
-        .submark {
-            aspect-ratio: 1;
-            background: var(--black);
-            border: 0.5px solid rgba(201,169,110,0.08);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            transition: border-color 0.4s;
-        }
-
-        .submark:hover { border-color: rgba(201,169,110,0.2); }
-
-        .submark-label {
-            position: absolute;
-            bottom: 12px;
-            font-size: 8px;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            color: rgba(245,240,232,0.2);
-            font-weight: 300;
-        }
-
-        .submark-monogram {
-            font-family: 'Playfair Display', serif;
-            font-size: 72px;
-            font-weight: 400;
-            background: linear-gradient(135deg, var(--gold-pale), var(--gold));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .submark-icon {
-            width: 60px;
-            height: 60px;
-            border: 0.5px solid var(--gold);
-            transform: rotate(45deg);
-            display: flex;
-            align-items: center;
-            justify-content: center;
             opacity: 0.6;
         }
 
-        .submark-icon span {
+        .color-on-dark .color-swatch-name { color: var(--cream); }
+        .color-on-dark .color-swatch-data { color: var(--cream); }
+        .color-on-light .color-swatch-name { color: var(--black); }
+        .color-on-light .color-swatch-data { color: var(--black); }
+
+        .color-secondary-row {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 4px;
+        }
+
+        .color-specs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .color-spec {
+            border-top: 1px solid var(--gray-200);
+            padding-top: 20px;
+        }
+
+        .color-spec-swatch {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-bottom: 16px;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .color-spec h5 {
+            font-size: 16px;
+            margin-bottom: 12px;
+        }
+
+        .color-spec-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            font-weight: 300;
+            color: var(--gray-500);
+            padding: 4px 0;
+            border-bottom: 1px solid var(--gray-100);
+        }
+
+        .color-spec-label {
+            font-weight: 500;
+            color: var(--gray-700);
+        }
+
+        /* ═══════════════════════════════════
+           03 — TYPOGRAPHY
+        ═══════════════════════════════════ */
+
+        .type-section {
+            background: var(--cream);
+            padding: 100px 80px;
+        }
+
+        .type-header {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            margin-bottom: 80px;
+        }
+
+        .type-showcase {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4px;
+            margin-bottom: 60px;
+        }
+
+        .type-card {
+            background: var(--white);
+            padding: 60px 48px;
+        }
+
+        .type-face-name {
+            font-size: 9px;
+            font-weight: 600;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 32px;
+        }
+
+        .type-sample {
+            font-size: 72px;
+            line-height: 1;
+            margin-bottom: 32px;
+            color: var(--black);
+        }
+
+        .type-sample-playfair {
             font-family: 'Playfair Display', serif;
-            font-size: 24px;
-            transform: rotate(-45deg);
+        }
+
+        .type-sample-cormorant {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 300;
+        }
+
+        .type-alphabet {
+            font-size: 13px;
+            line-height: 2;
+            color: var(--gray-400);
+            letter-spacing: 1.5px;
+            margin-bottom: 32px;
+        }
+
+        .type-weights-row {
+            display: flex;
+            gap: 24px;
+            padding-top: 24px;
+            border-top: 1px solid var(--gray-200);
+        }
+
+        .type-weight-sample {
+            text-align: center;
+        }
+
+        .type-weight-char {
+            font-size: 28px;
+            display: block;
+            margin-bottom: 6px;
+            color: var(--black);
+        }
+
+        .type-weight-label {
+            font-size: 9px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--gray-400);
+            font-weight: 400;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .type-scale {
+            background: var(--white);
+            padding: 48px;
+        }
+
+        .type-scale-title {
+            font-size: 9px;
+            font-weight: 600;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 32px;
+        }
+
+        .scale-row {
+            display: grid;
+            grid-template-columns: 100px 80px 1fr;
+            align-items: baseline;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--gray-100);
+            gap: 24px;
+        }
+
+        .scale-name {
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--gray-400);
+        }
+
+        .scale-size {
+            font-size: 11px;
+            color: var(--gray-300);
+            font-weight: 300;
+        }
+
+        .scale-sample {
+            font-family: 'Playfair Display', serif;
+            color: var(--black);
+        }
+
+        /* ═══════════════════════════════════
+           04 — LOGO SYSTEM
+        ═══════════════════════════════════ */
+
+        .logo-section {
+            background: var(--white);
+            padding: 100px 80px;
+        }
+
+        .logo-header {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            margin-bottom: 70px;
+        }
+
+        .logo-primary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4px;
+            margin-bottom: 4px;
+        }
+
+        .logo-cell {
+            aspect-ratio: 4/3;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .logo-cell-label {
+            position: absolute;
+            bottom: 16px;
+            font-size: 9px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 400;
+        }
+
+        .lc-dark { background: var(--black); }
+        .lc-cream { background: var(--cream); }
+        .lc-gold { background: linear-gradient(135deg, var(--gold-dark), var(--gold)); }
+
+        .lc-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            letter-spacing: 12px;
+            text-transform: uppercase;
+        }
+
+        .lc-line {
+            width: 24px;
+            height: 1px;
+            margin: 10px 0;
+        }
+
+        .lc-sub {
+            font-family: 'Inter', sans-serif;
+            font-size: 8px;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            font-weight: 400;
+        }
+
+        .lc-dark .lc-text { color: var(--gold); }
+        .lc-dark .lc-line { background: rgba(184,149,106,0.3); }
+        .lc-dark .lc-sub { color: rgba(184,149,106,0.5); }
+        .lc-dark .logo-cell-label { color: rgba(255,255,255,0.15); }
+
+        .lc-cream .lc-text { color: var(--black); }
+        .lc-cream .lc-line { background: rgba(0,0,0,0.15); }
+        .lc-cream .lc-sub { color: rgba(0,0,0,0.35); }
+        .lc-cream .logo-cell-label { color: rgba(0,0,0,0.2); }
+
+        .lc-gold .lc-text { color: var(--white); }
+        .lc-gold .lc-line { background: rgba(255,255,255,0.3); }
+        .lc-gold .lc-sub { color: rgba(255,255,255,0.6); }
+        .lc-gold .logo-cell-label { color: rgba(255,255,255,0.3); }
+
+        .logo-sub-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 4px;
+        }
+
+        .submark-cell {
+            aspect-ratio: 1;
+            background: var(--gray-900);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .submark-cell-label {
+            position: absolute;
+            bottom: 14px;
+            font-size: 8px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.15);
+            font-weight: 400;
+        }
+
+        .sm-monogram {
+            font-family: 'Playfair Display', serif;
+            font-size: 64px;
             color: var(--gold);
         }
 
-        .submark-wordmark {
+        .sm-icon {
+            width: 56px;
+            height: 56px;
+            border: 1px solid var(--gold);
+            transform: rotate(45deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sm-icon span {
             font-family: 'Playfair Display', serif;
-            font-size: 20px;
-            letter-spacing: 12px;
+            font-size: 22px;
+            color: var(--gold);
+            transform: rotate(-45deg);
+        }
+
+        .sm-wordmark {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            letter-spacing: 10px;
             text-transform: uppercase;
             color: var(--gold);
         }
 
-        .submark-badge {
-            width: 90px;
-            height: 90px;
-            border: 0.5px solid rgba(201,169,110,0.3);
+        .sm-badge {
+            width: 80px;
+            height: 80px;
+            border: 1px solid rgba(184,149,106,0.4);
             border-radius: 50%;
             display: flex;
             flex-direction: column;
@@ -1048,150 +824,145 @@
             justify-content: center;
         }
 
-        .submark-badge span:first-child {
+        .sm-badge-name {
             font-family: 'Playfair Display', serif;
-            font-size: 18px;
-            letter-spacing: 6px;
+            font-size: 14px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
             color: var(--gold);
-            text-transform: uppercase;
         }
 
-        .submark-badge span:last-child {
-            font-size: 6px;
-            letter-spacing: 4px;
-            text-transform: uppercase;
-            color: var(--gold-light);
-            opacity: 0.5;
-            margin-top: 2px;
-        }
-
-        /* ══════════════════════════════════════════
-           PATTERNS & TEXTURES
-        ══════════════════════════════════════════ */
-
-        .patterns-section { background: var(--black); }
-
-        .patterns-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 24px;
-            margin-top: 70px;
-        }
-
-        .pattern-tile {
-            aspect-ratio: 1;
-            position: relative;
-            overflow: hidden;
-            border: 0.5px solid rgba(201,169,110,0.06);
-            transition: border-color 0.4s;
-        }
-
-        .pattern-tile:hover { border-color: rgba(201,169,110,0.15); }
-
-        .pattern-tile-label {
-            position: absolute;
-            bottom: 16px;
-            left: 20px;
-            font-size: 9px;
+        .sm-badge-year {
+            font-size: 7px;
             letter-spacing: 3px;
             text-transform: uppercase;
-            color: rgba(245,240,232,0.25);
-            font-weight: 300;
-            z-index: 2;
+            color: rgba(184,149,106,0.4);
+            margin-top: 2px;
+            font-weight: 400;
         }
 
-        .pattern-grid-lines {
-            background: var(--black-card);
-            background-image:
-                repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(201,169,110,0.05) 39px, rgba(201,169,110,0.05) 40px),
-                repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(201,169,110,0.05) 39px, rgba(201,169,110,0.05) 40px);
+        /* Clear space */
+        .clearspace {
+            background: var(--cream);
+            padding: 100px 80px;
         }
 
-        .pattern-grid-lines::before {
-            content: '';
-            position: absolute;
-            top: 50%; left: 50%;
-            transform: translate(-50%, -50%) rotate(45deg);
-            width: 60%;
-            height: 60%;
-            border: 0.5px solid rgba(201,169,110,0.15);
+        .clearspace-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            margin-top: 60px;
         }
 
-        .pattern-grid-lines::after {
-            content: '';
-            position: absolute;
-            top: 50%; left: 50%;
-            transform: translate(-50%, -50%) rotate(45deg);
-            width: 35%;
-            height: 35%;
-            border: 0.5px solid rgba(201,169,110,0.1);
+        .clearspace-demo {
+            background: var(--white);
+            padding: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
         }
 
-        .pattern-deco {
-            background: var(--black-card);
-            background-image:
-                repeating-linear-gradient(60deg, transparent, transparent 25px, rgba(201,169,110,0.03) 25px, rgba(201,169,110,0.03) 26px),
-                repeating-linear-gradient(-60deg, transparent, transparent 25px, rgba(201,169,110,0.03) 25px, rgba(201,169,110,0.03) 26px),
-                repeating-linear-gradient(0deg, transparent, transparent 25px, rgba(201,169,110,0.02) 25px, rgba(201,169,110,0.02) 26px);
-        }
-
-        .pattern-deco-center {
-            position: absolute;
-            top: 50%; left: 50%;
-            transform: translate(-50%, -50%);
-        }
-
-        .pattern-deco-ring {
-            position: absolute;
-            border-radius: 50%;
-            border: 0.5px solid rgba(201,169,110,0.12);
-            top: 50%; left: 50%;
-        }
-
-        .pdr-1 { width: 180px; height: 180px; margin: -90px 0 0 -90px; }
-        .pdr-2 { width: 130px; height: 130px; margin: -65px 0 0 -65px; }
-        .pdr-3 { width: 80px; height: 80px; margin: -40px 0 0 -40px; border-style: dashed; }
-
-        .pattern-herringbone {
-            background: var(--black-card);
-            background-image:
-                repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(201,169,110,0.03) 10px, rgba(201,169,110,0.03) 11px),
-                repeating-linear-gradient(-45deg, transparent, transparent 10px, rgba(201,169,110,0.03) 10px, rgba(201,169,110,0.03) 11px);
-        }
-
-        .pattern-herringbone::before {
-            content: 'A';
+        .clearspace-logo {
             font-family: 'Playfair Display', serif;
-            font-size: 140px;
-            position: absolute;
-            top: 50%; left: 50%;
-            transform: translate(-50%, -50%);
-            color: rgba(201,169,110,0.06);
+            font-size: 32px;
+            letter-spacing: 10px;
+            text-transform: uppercase;
+            color: var(--black);
+            padding: 40px;
+            position: relative;
         }
 
-        /* ══════════════════════════════════════════
-           APPLICATIONS / MOCKUPS
-        ══════════════════════════════════════════ */
+        .clearspace-logo::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            border: 1px dashed var(--gold);
+            opacity: 0.5;
+        }
 
-        .apps-section { background: var(--black-soft); }
+        .cs-marker {
+            position: absolute;
+            font-size: 9px;
+            color: var(--gold);
+            font-weight: 500;
+            font-family: 'Inter', sans-serif;
+        }
 
-        .apps-hero {
-            margin-top: 70px;
+        .cs-top { top: -20px; left: 50%; transform: translateX(-50%); }
+        .cs-left { left: -24px; top: 50%; transform: translateY(-50%) rotate(-90deg); }
+
+        .clearspace-donts {
+            background: var(--white);
+            padding: 60px;
+        }
+
+        .donts-title {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #C0392B;
+            margin-bottom: 32px;
+        }
+
+        .donts-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 24px;
         }
 
-        .app-card {
-            background: var(--black-card);
-            border: 0.5px solid rgba(201,169,110,0.06);
-            overflow: hidden;
-            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.6s ease;
+        .dont-item {
+            text-align: center;
+            padding: 24px;
+            background: var(--page-bg);
         }
 
-        .app-card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 40px 100px rgba(0,0,0,0.4);
+        .dont-visual {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            color: var(--gray-300);
+        }
+
+        .dont-stretch { transform: scaleX(1.5); }
+        .dont-rotate { transform: rotate(15deg); }
+        .dont-shadow { text-shadow: 3px 3px 6px rgba(0,0,0,0.3); }
+        .dont-outline { color: transparent; -webkit-text-stroke: 1px var(--gray-300); }
+
+        .dont-label {
+            font-size: 10px;
+            color: #C0392B;
+            font-weight: 400;
+        }
+
+        /* ═══════════════════════════════════
+           05 — APPLICATIONS
+        ═══════════════════════════════════ */
+
+        .apps-section {
+            background: var(--gray-900);
+            padding: 100px 80px;
+        }
+
+        .apps-header {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            margin-bottom: 70px;
+        }
+
+        .apps-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4px;
+        }
+
+        .app-card {
+            background: var(--black);
+            overflow: hidden;
         }
 
         .app-preview {
@@ -1200,1450 +971,1215 @@
             overflow: hidden;
         }
 
-        .app-info {
-            padding: 28px 32px;
-            border-top: 0.5px solid rgba(201,169,110,0.06);
+        .app-meta {
+            padding: 24px 28px;
+            border-top: 1px solid rgba(255,255,255,0.04);
         }
 
-        .app-info-title {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 22px;
-            font-weight: 400;
+        .app-meta-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
             color: var(--cream);
-            margin-bottom: 8px;
+            margin-bottom: 6px;
         }
 
-        .app-info-desc {
-            font-size: 12px;
-            color: rgba(245,240,232,0.35);
-            font-weight: 200;
+        .app-meta-desc {
+            font-size: 11px;
+            color: rgba(246,242,236,0.3);
+            font-weight: 300;
             line-height: 1.7;
-            letter-spacing: 0.3px;
         }
 
-        /* Business Card Mockup */
-        .bcard-preview {
-            background: linear-gradient(135deg, #151515 0%, #1e1e1e 100%);
+        /* Business Card */
+        .mock-bcard {
+            background: var(--gray-800);
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 40px;
         }
 
         .bcard {
-            width: 320px;
-            height: 190px;
-            background: linear-gradient(145deg, #080808 0%, #0f0f0f 100%);
-            border: 0.5px solid rgba(201,169,110,0.2);
+            width: 300px;
+            height: 175px;
+            background: var(--black-deep);
+            border: 1px solid rgba(184,149,106,0.15);
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 25px 70px rgba(0,0,0,0.6), 0 0 0 0.5px rgba(201,169,110,0.1);
-            transform: perspective(1000px) rotateY(-6deg) rotateX(3deg);
-            position: relative;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            transform: perspective(800px) rotateY(-4deg);
         }
 
-        .bcard::before {
-            content: '';
-            position: absolute;
-            top: 10px; left: 10px; right: 10px; bottom: 10px;
-            border: 0.5px solid rgba(201,169,110,0.06);
-        }
-
-        .bcard-name {
+        .bcard-logo {
             font-family: 'Playfair Display', serif;
-            font-size: 22px;
+            font-size: 18px;
             letter-spacing: 8px;
             text-transform: uppercase;
-            background: linear-gradient(135deg, var(--gold-pale), var(--gold));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+            color: var(--gold);
         }
 
-        .bcard-orn {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            margin: 8px 0;
-        }
-
-        .bcard-orn-line {
+        .bcard-line {
             width: 16px;
-            height: 0.5px;
-            background: var(--gold);
-            opacity: 0.4;
-        }
-
-        .bcard-orn-d {
-            width: 4px;
-            height: 4px;
-            border: 0.5px solid var(--gold);
-            transform: rotate(45deg);
-            opacity: 0.4;
+            height: 1px;
+            background: rgba(184,149,106,0.3);
+            margin: 8px 0;
         }
 
         .bcard-sub {
             font-size: 7px;
-            letter-spacing: 6px;
+            letter-spacing: 5px;
             text-transform: uppercase;
-            color: var(--gold-light);
-            opacity: 0.5;
+            color: rgba(184,149,106,0.5);
+            font-weight: 400;
         }
 
-        .bcard-contact {
-            margin-top: 18px;
+        .bcard-info {
+            margin-top: 16px;
             text-align: center;
         }
 
-        .bcard-contact span {
+        .bcard-info span {
             display: block;
-            font-size: 6.5px;
-            letter-spacing: 2px;
-            color: rgba(245,240,232,0.3);
-            font-weight: 200;
-            line-height: 2.2;
+            font-size: 7px;
+            letter-spacing: 1.5px;
+            color: rgba(246,242,236,0.25);
+            font-weight: 300;
+            line-height: 2;
         }
 
-        /* Menu Mockup */
-        .menu-preview {
-            background: linear-gradient(135deg, #1a1815 0%, #22201a 100%);
+        /* Menu */
+        .mock-menu {
+            background: var(--gray-800);
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 30px;
+            padding: 24px;
         }
 
-        .menu-card {
-            width: 280px;
+        .menu {
+            width: 260px;
             background: var(--cream);
-            padding: 36px 28px;
-            box-shadow: 0 30px 80px rgba(0,0,0,0.5);
-            position: relative;
+            padding: 32px 24px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
         }
 
-        .menu-card::before {
+        .menu::before {
             content: '';
-            position: absolute;
-            top: 12px; left: 12px; right: 12px; bottom: 12px;
-            border: 0.5px solid rgba(201,169,110,0.15);
+            display: block;
+            width: 100%;
+            height: 0;
+            margin-bottom: 0;
         }
 
         .menu-head {
             text-align: center;
-            padding-bottom: 18px;
-            margin-bottom: 18px;
-            border-bottom: 0.5px solid rgba(10,10,10,0.08);
+            padding-bottom: 16px;
+            margin-bottom: 16px;
+            border-bottom: 1px solid rgba(0,0,0,0.06);
         }
 
-        .menu-head-logo {
+        .menu-head-name {
             font-family: 'Playfair Display', serif;
-            font-size: 18px;
-            letter-spacing: 8px;
-            color: var(--black);
+            font-size: 16px;
+            letter-spacing: 6px;
             text-transform: uppercase;
+            color: var(--black);
         }
 
-        .menu-head-sub {
+        .menu-head-type {
             font-family: 'Cormorant Garamond', serif;
             font-size: 11px;
             font-style: italic;
             color: var(--gold-dark);
-            letter-spacing: 3px;
-            margin-top: 4px;
+            margin-top: 2px;
+            letter-spacing: 2px;
         }
 
         .menu-cat {
             font-family: 'Cormorant Garamond', serif;
-            font-size: 13px;
-            color: var(--gold-dark);
+            font-size: 11px;
             text-align: center;
-            letter-spacing: 4px;
+            letter-spacing: 3px;
             text-transform: uppercase;
-            margin: 16px 0 10px;
+            color: var(--gold-dark);
+            margin: 14px 0 8px;
         }
 
-        .menu-item {
+        .menu-row {
             display: flex;
-            justify-content: space-between;
             align-items: baseline;
             padding: 3px 0;
         }
 
-        .menu-item-name {
+        .menu-row-name {
             font-family: 'Cormorant Garamond', serif;
             font-size: 11px;
             color: var(--black);
             font-weight: 500;
         }
 
-        .menu-item-dots {
+        .menu-row-dots {
             flex: 1;
-            border-bottom: 0.5px dotted rgba(10,10,10,0.12);
-            margin: 0 8px;
+            border-bottom: 1px dotted rgba(0,0,0,0.1);
+            margin: 0 6px;
             position: relative;
             top: -3px;
         }
 
-        .menu-item-price {
-            font-size: 10px;
-            color: var(--gold-dark);
-            font-weight: 400;
+        .menu-row-price {
             font-family: 'Cormorant Garamond', serif;
+            font-size: 11px;
+            color: var(--gold-dark);
         }
 
-        /* Signage Mockup */
-        .sign-preview {
-            background: linear-gradient(180deg, #0f0d0a 0%, #1a1710 50%, #0f0d0a 100%);
+        /* Signage */
+        .mock-sign {
+            background: linear-gradient(180deg, #0e0c09 0%, #1a1710 50%, #0e0c09 100%);
             display: flex;
             align-items: center;
             justify-content: center;
             position: relative;
         }
 
-        .sign-preview::before {
+        .mock-sign::before {
             content: '';
             position: absolute;
-            top: 10%;
-            left: 30%;
-            right: 30%;
-            height: 40%;
-            background: radial-gradient(ellipse, rgba(201,169,110,0.08) 0%, transparent 70%);
-            filter: blur(20px);
+            width: 300px;
+            height: 200px;
+            top: 20%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: radial-gradient(ellipse, rgba(184,149,106,0.06) 0%, transparent 70%);
         }
 
-        .sign-text {
+        .sign-display {
             text-align: center;
             z-index: 1;
         }
 
-        .sign-main {
+        .sign-name {
             font-family: 'Playfair Display', serif;
-            font-size: 50px;
-            letter-spacing: 16px;
+            font-size: 44px;
+            letter-spacing: 14px;
             text-transform: uppercase;
-            font-weight: 400;
-            background: linear-gradient(180deg, var(--gold-pale), var(--gold), var(--gold-dark));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            filter: drop-shadow(0 0 30px rgba(201,169,110,0.2));
+            color: var(--gold);
+            text-shadow: 0 0 40px rgba(184,149,106,0.15);
         }
 
-        .sign-orn {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            margin: 12px 0;
-        }
-
-        .sign-orn-line {
-            width: 40px;
-            height: 0.5px;
+        .sign-line {
+            width: 30px;
+            height: 1px;
             background: var(--gold);
+            margin: 10px auto;
             opacity: 0.3;
-            box-shadow: 0 0 6px rgba(201,169,110,0.2);
-        }
-
-        .sign-orn-d {
-            width: 5px;
-            height: 5px;
-            border: 0.5px solid var(--gold);
-            transform: rotate(45deg);
-            opacity: 0.4;
         }
 
         .sign-sub {
             font-size: 8px;
-            letter-spacing: 10px;
+            letter-spacing: 8px;
             text-transform: uppercase;
-            color: var(--gold-light);
-            font-weight: 300;
-            opacity: 0.5;
+            color: rgba(184,149,106,0.4);
+            font-weight: 400;
         }
 
-        /* Wine Label Mockup */
-        .wine-preview {
-            background: linear-gradient(135deg, #12100e 0%, #1a1815 100%);
+        /* Stationery */
+        .mock-stationery {
+            background: var(--gray-800);
             display: flex;
             align-items: center;
             justify-content: center;
             padding: 30px;
         }
 
-        .wine-bottle {
-            width: 80px;
-            height: 260px;
+        .stationery-set {
             position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            width: 280px;
+            height: 200px;
         }
 
-        .wine-neck {
-            position: absolute;
-            top: 0;
-            width: 24px;
-            height: 60px;
-            background: linear-gradient(90deg, #1a1510, #252015, #1a1510);
-            border-radius: 4px 4px 0 0;
-        }
-
-        .wine-neck::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 2px;
-            right: 2px;
-            height: 25px;
-            background: var(--gold-dark);
-            border-radius: 3px 3px 0 0;
-            opacity: 0.7;
-        }
-
-        .wine-body {
+        .stat-envelope {
             position: absolute;
             bottom: 0;
-            width: 80px;
-            height: 200px;
-            background: linear-gradient(90deg, #1a1510, #2a2518, #1a1510);
-            border-radius: 4px 4px 8px 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .wine-label {
-            width: 60px;
-            height: 70px;
+            left: 0;
+            width: 220px;
+            height: 130px;
             background: var(--cream);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 6px;
-        }
-
-        .wine-label-name {
-            font-family: 'Playfair Display', serif;
-            font-size: 7px;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            color: var(--black);
-        }
-
-        .wine-label-line {
-            width: 16px;
-            height: 0.5px;
-            background: var(--gold-dark);
-            margin: 3px 0;
-        }
-
-        .wine-label-year {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 8px;
-            color: var(--gold-dark);
-            font-style: italic;
-        }
-
-        /* Extra row */
-        .apps-row2 {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 24px;
-            margin-top: 24px;
-        }
-
-        /* Coaster */
-        .coaster-preview {
-            background: linear-gradient(135deg, #151515 0%, #1c1c1c 100%);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
             display: flex;
             align-items: center;
             justify-content: center;
         }
 
-        .coaster {
-            width: 140px;
-            height: 140px;
-            border-radius: 50%;
-            background: var(--black);
-            border: 0.5px solid rgba(201,169,110,0.15);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.4);
-            position: relative;
-        }
-
-        .coaster::before {
-            content: '';
-            position: absolute;
-            top: 8px; left: 8px; right: 8px; bottom: 8px;
-            border: 0.5px solid rgba(201,169,110,0.08);
-            border-radius: 50%;
-        }
-
-        .coaster-text {
-            font-family: 'Playfair Display', serif;
-            font-size: 14px;
-            letter-spacing: 5px;
-            color: var(--gold);
-            text-transform: uppercase;
-        }
-
-        .coaster-yr {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 9px;
-            color: var(--gold-light);
-            opacity: 0.4;
-            margin-top: 2px;
-            font-style: italic;
-        }
-
-        /* Envelope */
-        .envelope-preview {
-            background: linear-gradient(135deg, #151515 0%, #1c1c1c 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 30px;
-        }
-
-        .envelope {
-            width: 260px;
-            height: 160px;
-            background: var(--cream);
-            position: relative;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .envelope::before {
-            content: '';
-            position: absolute;
-            top: 8px; left: 8px; right: 8px; bottom: 8px;
-            border: 0.5px solid rgba(201,169,110,0.12);
-        }
-
-        .envelope-seal {
-            width: 36px;
-            height: 36px;
+        .stat-envelope-seal {
+            width: 28px;
+            height: 28px;
             border-radius: 50%;
             background: linear-gradient(135deg, var(--gold-dark), var(--gold));
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
         }
 
-        .envelope-seal span {
+        .stat-envelope-seal span {
             font-family: 'Playfair Display', serif;
-            font-size: 14px;
+            font-size: 11px;
             color: white;
         }
 
-        /* ══════════════════════════════════════════
-           BRAND PRINCIPLES
-        ══════════════════════════════════════════ */
-
-        .principles-section { background: var(--black); }
-
-        .principles-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 24px;
-            margin-top: 70px;
-        }
-
-        .principle {
-            padding: 48px 32px;
-            background: var(--black-card);
-            border: 0.5px solid rgba(201,169,110,0.06);
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-            transition: border-color 0.5s, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .principle:hover {
-            border-color: rgba(201,169,110,0.15);
-            transform: translateY(-4px);
-        }
-
-        .principle::before {
-            content: '';
+        .stat-card {
             position: absolute;
-            top: 0; left: 0; right: 0;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, var(--gold), transparent);
-            opacity: 0;
-            transition: opacity 0.5s;
+            top: 0;
+            right: 0;
+            width: 160px;
+            height: 100px;
+            background: var(--black-deep);
+            border: 1px solid rgba(184,149,106,0.12);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
         }
 
-        .principle:hover::before { opacity: 0.3; }
-
-        .principle-num {
+        .stat-card-name {
             font-family: 'Playfair Display', serif;
-            font-size: 48px;
-            font-weight: 300;
-            background: linear-gradient(180deg, rgba(201,169,110,0.15), transparent);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            margin-bottom: 20px;
+            font-size: 11px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--gold);
         }
 
-        .principle h4 {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 24px;
-            font-weight: 400;
-            color: var(--cream);
-            margin-bottom: 14px;
+        .stat-card-line {
+            width: 12px;
+            height: 1px;
+            background: rgba(184,149,106,0.3);
+            margin: 5px 0;
         }
 
-        .principle p {
-            font-size: 12px;
-            color: rgba(245,240,232,0.35);
-            font-weight: 200;
-            line-height: 1.8;
-            max-width: 100%;
-        }
-
-        /* ══════════════════════════════════════════
-           PHOTOGRAPHY DIRECTION
-        ══════════════════════════════════════════ */
-
-        .photo-section { background: var(--black-soft); }
-
-        .photo-mosaic {
-            display: grid;
-            grid-template-columns: 2fr 1fr 1fr;
-            grid-template-rows: 280px 280px;
-            gap: 4px;
-            margin-top: 70px;
-        }
-
-        .photo-tile {
-            position: relative;
-            overflow: hidden;
-        }
-
-        .photo-tile-bg {
-            width: 100%;
-            height: 100%;
-            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .photo-tile:hover .photo-tile-bg { transform: scale(1.05); }
-
-        .pt-1 { grid-row: 1 / 3; }
-        .pt-1 .photo-tile-bg { background: linear-gradient(135deg, #1a1510 0%, #2a2015 30%, #1a1510 60%, #25201a 100%); }
-        .pt-2 .photo-tile-bg { background: linear-gradient(135deg, #201a18 0%, #2a2520 100%); }
-        .pt-3 .photo-tile-bg { background: linear-gradient(135deg, #1a1215 0%, #2a1a1e 100%); }
-        .pt-4 .photo-tile-bg { background: linear-gradient(135deg, #141a14 0%, #1e2a1e 100%); }
-        .pt-5 .photo-tile-bg { background: linear-gradient(135deg, #16161a 0%, #20202a 100%); }
-
-        .photo-tile-content {
-            position: absolute;
-            top: 50%; left: 50%;
-            transform: translate(-50%, -50%);
-            text-align: center;
-        }
-
-        .photo-tile-content span {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 20px;
-            font-style: italic;
-            color: rgba(245,240,232,0.2);
-        }
-
-        .photo-tile-overlay {
-            position: absolute;
-            bottom: 0; left: 0; right: 0;
-            padding: 20px;
-            background: linear-gradient(transparent, rgba(0,0,0,0.7));
-        }
-
-        .photo-tile-overlay span {
-            font-size: 8px;
+        .stat-card-sub {
+            font-size: 6px;
             letter-spacing: 4px;
             text-transform: uppercase;
-            color: var(--gold-light);
-            font-weight: 300;
+            color: rgba(184,149,106,0.4);
         }
 
-        .photo-direction {
+        /* ═══════════════════════════════════
+           06 — PHOTOGRAPHY
+        ═══════════════════════════════════ */
+
+        .photo-section {
+            background: var(--white);
+            padding: 100px 80px;
+        }
+
+        .photo-header {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 30px;
-            margin-top: 50px;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            margin-bottom: 70px;
         }
 
-        .photo-dir-item h4 {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 20px;
-            font-weight: 400;
-            color: var(--cream);
-            margin-bottom: 8px;
-        }
-
-        .photo-dir-item p {
-            font-size: 12px;
-            color: rgba(245,240,232,0.35);
-            font-weight: 200;
-            line-height: 1.8;
-            max-width: 100%;
-        }
-
-        /* ══════════════════════════════════════════
-           BRAND GUIDELINES
-        ══════════════════════════════════════════ */
-
-        .guide-section { background: var(--black); }
-
-        .guide-grid {
+        .photo-grid {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 24px;
-            margin-top: 70px;
+            grid-template-columns: 2fr 1fr 1fr;
+            grid-template-rows: 240px 240px;
+            gap: 4px;
+            margin-bottom: 50px;
         }
 
-        .guide-block {
-            padding: 44px 40px;
-            background: var(--black-card);
-            border: 0.5px solid rgba(201,169,110,0.06);
+        .photo-cell {
             position: relative;
             overflow: hidden;
         }
 
-        .guide-block::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0;
-            width: 2px;
+        .photo-cell-bg {
+            width: 100%;
             height: 100%;
-            background: linear-gradient(180deg, var(--gold), transparent);
         }
 
-        .guide-block h4 {
+        .pc-1 { grid-row: 1 / 3; }
+        .pc-1 .photo-cell-bg { background: linear-gradient(135deg, #1a1510 0%, #2e2518 40%, #1a1510 100%); }
+        .pc-2 .photo-cell-bg { background: linear-gradient(135deg, #201a15, #2e2820); }
+        .pc-3 .photo-cell-bg { background: linear-gradient(135deg, #1a1215, #2e1a20); }
+        .pc-4 .photo-cell-bg { background: linear-gradient(135deg, #141a12, #1e2e1a); }
+        .pc-5 .photo-cell-bg { background: linear-gradient(135deg, #151518, #1a1a24); }
+
+        .photo-cell-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
             font-family: 'Cormorant Garamond', serif;
-            font-size: 24px;
-            font-weight: 400;
-            color: var(--cream);
-            margin-bottom: 20px;
+            font-size: 16px;
+            font-style: italic;
+            color: rgba(246,242,236,0.2);
+            white-space: nowrap;
         }
 
-        .guide-block ul {
+        .photo-cell-tag {
+            position: absolute;
+            bottom: 14px;
+            left: 16px;
+            font-size: 8px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: rgba(246,242,236,0.3);
+            font-weight: 400;
+        }
+
+        .photo-rules {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .photo-rule {
+            border-top: 1px solid var(--gray-200);
+            padding-top: 20px;
+        }
+
+        .photo-rule h4 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .photo-rule p {
+            font-size: 13px;
+            font-weight: 300;
+            line-height: 1.8;
+            color: var(--gray-500);
+        }
+
+        /* ═══════════════════════════════════
+           07 — GUIDELINES
+        ═══════════════════════════════════ */
+
+        .guidelines-section {
+            background: var(--cream);
+            padding: 100px 80px;
+        }
+
+        .guidelines-header {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            margin-bottom: 70px;
+        }
+
+        .guidelines-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4px;
+        }
+
+        .guide-card {
+            background: var(--white);
+            padding: 44px 40px;
+        }
+
+        .guide-card h4 {
+            font-size: 22px;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .guide-card ul {
             list-style: none;
         }
 
-        .guide-block li {
+        .guide-card li {
             font-size: 13px;
-            color: rgba(245,240,232,0.4);
-            font-weight: 200;
+            font-weight: 300;
             line-height: 2.4;
-            padding-left: 20px;
+            color: var(--gray-600);
+            padding-left: 16px;
             position: relative;
         }
 
-        .guide-block li::before {
+        .guide-card li::before {
             content: '';
             position: absolute;
             left: 0;
             top: 50%;
-            width: 8px;
-            height: 0.5px;
-            background: rgba(201,169,110,0.3);
+            width: 6px;
+            height: 1px;
+            background: var(--gold);
         }
 
-        /* ══════════════════════════════════════════
-           FOOTER
-        ══════════════════════════════════════════ */
+        /* ═══════════════════════════════════
+           CLOSING
+        ═══════════════════════════════════ */
 
-        .footer {
-            text-align: center;
-            padding: 120px 80px;
+        .closing {
             background: var(--black);
-            position: relative;
+            padding: 140px 80px;
+            text-align: center;
         }
 
-        .footer::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 100px;
-            right: 100px;
-            height: 0.5px;
-            background: linear-gradient(90deg, transparent, rgba(201,169,110,0.15), transparent);
-        }
-
-        .footer-logo {
+        .closing-logo {
             font-family: 'Playfair Display', serif;
-            font-size: 48px;
-            letter-spacing: 16px;
+            font-size: 64px;
+            letter-spacing: 18px;
             text-transform: uppercase;
-            background: linear-gradient(135deg, var(--gold-pale), var(--gold), var(--gold-dark));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            margin-bottom: 16px;
-            animation: gold-glow 4s ease-in-out infinite;
+            color: var(--gold);
+            margin-bottom: 14px;
         }
 
-        .footer-tagline {
+        .closing-line {
+            width: 32px;
+            height: 1px;
+            background: rgba(184,149,106,0.3);
+            margin: 20px auto;
+        }
+
+        .closing-tagline {
             font-family: 'Cormorant Garamond', serif;
             font-size: 20px;
             font-style: italic;
             color: var(--gold-light);
             letter-spacing: 4px;
-            opacity: 0.6;
-            margin-bottom: 50px;
+            opacity: 0.5;
+            margin-bottom: 60px;
         }
 
-        .footer-ornament {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 16px;
-            margin-bottom: 50px;
-        }
-
-        .footer-orn-line {
-            width: 60px;
-            height: 0.5px;
-            background: linear-gradient(90deg, transparent, rgba(201,169,110,0.3));
-        }
-
-        .footer-orn-line:last-child {
-            background: linear-gradient(90deg, rgba(201,169,110,0.3), transparent);
-        }
-
-        .footer-orn-d {
-            width: 6px;
-            height: 6px;
-            border: 0.5px solid rgba(201,169,110,0.3);
-            transform: rotate(45deg);
-        }
-
-        .footer-credits {
+        .closing-credits {
             font-size: 9px;
             letter-spacing: 4px;
             text-transform: uppercase;
-            color: rgba(245,240,232,0.15);
-            font-weight: 200;
+            color: rgba(246,242,236,0.12);
+            font-weight: 400;
+            line-height: 2.4;
         }
 
-        /* ══════════════════════════════════════════
+        /* ═══════════════════════════════════
            RESPONSIVE
-        ══════════════════════════════════════════ */
+        ═══════════════════════════════════ */
 
-        @media (max-width: 1200px) {
-            section { padding: 100px 60px; }
-            .hero h1 { font-size: 80px; }
-            .brand-story { grid-template-columns: 1fr; }
-            .brand-visual { height: 450px; }
-            .logo-primary { grid-template-columns: 1fr 1fr; }
-            .logo-submarks { grid-template-columns: repeat(2, 1fr); }
-            .principles-grid { grid-template-columns: repeat(2, 1fr); }
-            .apps-hero { grid-template-columns: 1fr; }
-            .apps-row2 { grid-template-columns: 1fr 1fr; }
+        @media (max-width: 1100px) {
+            .cover { grid-template-columns: 1fr; }
+            .cover-right { min-height: 50vh; }
+            .spread { grid-template-columns: 1fr; }
+            .toc { grid-template-columns: 1fr; }
+            .color-header, .type-header, .logo-header, .apps-header, .photo-header, .guidelines-header { grid-template-columns: 1fr; gap: 30px; }
+            .panel { padding: 60px 40px; }
+            section, .color-section, .type-section, .logo-section, .apps-section, .photo-section, .guidelines-section, .clearspace, .closing { padding: 80px 40px; }
+            .logo-primary-grid { grid-template-columns: 1fr 1fr; }
+            .logo-sub-grid { grid-template-columns: 1fr 1fr; }
         }
 
         @media (max-width: 768px) {
-            section { padding: 80px 28px; }
-            nav { padding: 16px 28px; }
-            .nav-links { display: none; }
-            .hero h1 { font-size: 48px; letter-spacing: 12px; }
-            .hero-tagline { font-size: 16px; letter-spacing: 3px; }
-            h2 { font-size: 36px; }
-            .palette-main { grid-template-columns: 1fr; height: auto; }
-            .palette-main .palette-swatch { min-height: 160px; }
-            .palette-secondary { grid-template-columns: repeat(3, 1fr); height: auto; }
-            .palette-secondary .palette-swatch { min-height: 100px; }
-            .typo-showcase { grid-template-columns: 1fr; }
-            .typo-large { font-size: 48px; }
-            .logo-primary { grid-template-columns: 1fr; }
-            .logo-submarks { grid-template-columns: repeat(2, 1fr); }
-            .patterns-grid { grid-template-columns: 1fr; }
-            .apps-row2 { grid-template-columns: 1fr; }
-            .principles-grid { grid-template-columns: 1fr; }
-            .photo-mosaic { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
-            .pt-1 { grid-row: auto; }
-            .photo-direction { grid-template-columns: 1fr; }
-            .guide-grid { grid-template-columns: 1fr; }
-            .section-number { display: none; }
+            .cover-left { padding: 60px 32px; }
+            .cover-heading { font-size: 36px; }
+            .cover-meta { grid-template-columns: 1fr; }
+            section, .color-section, .type-section, .logo-section, .apps-section, .photo-section, .guidelines-section, .clearspace, .closing { padding: 60px 24px; }
+            .panel { padding: 48px 24px; }
+            .heading-xl { font-size: 48px; }
+            .heading-lg { font-size: 32px; }
+            .color-primary-row { grid-template-columns: 1fr; }
+            .color-secondary-row { grid-template-columns: repeat(3, 1fr); }
+            .color-specs { grid-template-columns: 1fr; }
+            .type-showcase { grid-template-columns: 1fr; }
+            .type-sample { font-size: 48px; }
+            .logo-primary-grid { grid-template-columns: 1fr; }
+            .logo-sub-grid { grid-template-columns: 1fr 1fr; }
+            .apps-grid { grid-template-columns: 1fr; }
+            .photo-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+            .pc-1 { grid-row: auto; }
+            .photo-rules { grid-template-columns: 1fr; }
+            .guidelines-grid { grid-template-columns: 1fr; }
+            .clearspace-grid { grid-template-columns: 1fr; }
+            .brand-values { grid-template-columns: 1fr; }
+            .donts-grid { grid-template-columns: 1fr; }
+            .toc-label { font-size: 18px; }
+            .cover-logo-text { font-size: 48px; letter-spacing: 12px; }
         }
     </style>
 </head>
 <body>
 
-<!-- Preloader -->
-<div class="preloader" id="preloader">
-    <div class="preloader-logo">AURUM</div>
-    <div class="preloader-line"></div>
+<!-- ════════════════════════════════════
+     COVER
+════════════════════════════════════ -->
+<div class="cover">
+    <div class="cover-left">
+        <div class="cover-title">Brand Identity Guidelines</div>
+        <h1 class="cover-heading">Aurum<br>Restaurant</h1>
+        <p class="cover-desc">
+            A comprehensive brand identity system designed to establish
+            Aurum as a distinguished fine dining destination. This document
+            outlines the visual language, standards, and applications
+            that define the brand.
+        </p>
+        <div class="cover-meta">
+            <div class="cover-meta-item">
+                <div class="cover-meta-label">Client</div>
+                <div class="cover-meta-value">Aurum Restaurant Group</div>
+            </div>
+            <div class="cover-meta-item">
+                <div class="cover-meta-label">Project</div>
+                <div class="cover-meta-value">Brand Identity System</div>
+            </div>
+            <div class="cover-meta-item">
+                <div class="cover-meta-label">Date</div>
+                <div class="cover-meta-value">May 2026</div>
+            </div>
+            <div class="cover-meta-item">
+                <div class="cover-meta-label">Status</div>
+                <div class="cover-meta-value">Confidential</div>
+            </div>
+        </div>
+    </div>
+    <div class="cover-right">
+        <div class="cover-logo">
+            <div class="cover-logo-text">Aurum</div>
+            <div class="cover-logo-line"></div>
+            <div class="cover-logo-sub">Fine Dining</div>
+        </div>
+    </div>
 </div>
 
-<!-- Navigation -->
-<nav id="navbar">
-    <div class="nav-logo">Aurum</div>
-    <ul class="nav-links">
-        <li><a href="#story">Story</a></li>
-        <li><a href="#palette">Palette</a></li>
-        <li><a href="#typography">Type</a></li>
-        <li><a href="#logo">Logo</a></li>
-        <li><a href="#patterns">Patterns</a></li>
-        <li><a href="#applications">Applications</a></li>
-        <li><a href="#guidelines">Guidelines</a></li>
+<!-- ════════════════════════════════════
+     TABLE OF CONTENTS
+════════════════════════════════════ -->
+<div class="toc" id="toc">
+    <div class="toc-title">
+        <div class="tag tag-muted">Contents</div>
+        <h2 class="heading-lg">Table of Contents</h2>
+    </div>
+    <ul class="toc-list">
+        <li class="toc-item" onclick="document.getElementById('overview').scrollIntoView({behavior:'smooth'})">
+            <span class="toc-num">01</span>
+            <span class="toc-label">Brand Overview</span>
+        </li>
+        <li class="toc-item" onclick="document.getElementById('colors').scrollIntoView({behavior:'smooth'})">
+            <span class="toc-num">02</span>
+            <span class="toc-label">Color Palette</span>
+        </li>
+        <li class="toc-item" onclick="document.getElementById('type').scrollIntoView({behavior:'smooth'})">
+            <span class="toc-num">03</span>
+            <span class="toc-label">Typography</span>
+        </li>
+        <li class="toc-item" onclick="document.getElementById('logos').scrollIntoView({behavior:'smooth'})">
+            <span class="toc-num">04</span>
+            <span class="toc-label">Logo System</span>
+        </li>
+        <li class="toc-item" onclick="document.getElementById('apps').scrollIntoView({behavior:'smooth'})">
+            <span class="toc-num">05</span>
+            <span class="toc-label">Applications</span>
+        </li>
+        <li class="toc-item" onclick="document.getElementById('photography').scrollIntoView({behavior:'smooth'})">
+            <span class="toc-num">06</span>
+            <span class="toc-label">Photography Direction</span>
+        </li>
+        <li class="toc-item" onclick="document.getElementById('rules').scrollIntoView({behavior:'smooth'})">
+            <span class="toc-num">07</span>
+            <span class="toc-label">Brand Guidelines</span>
+        </li>
     </ul>
-</nav>
+</div>
 
-<!-- ═══ HERO ═══ -->
-<section class="hero">
-    <div class="hero-particles" id="particles"></div>
-    <div class="hero-radial"></div>
-    <div class="hero-ring hero-ring-1"></div>
-    <div class="hero-ring hero-ring-2"></div>
-    <div class="hero-ring hero-ring-3"></div>
-
-    <div class="hero-border">
-        <div class="hero-border-line hbl-top"></div>
-        <div class="hero-border-line hbl-bottom"></div>
-        <div class="hero-border-line hbl-left"></div>
-        <div class="hero-border-line hbl-right"></div>
-        <div class="hero-corner hc-tl"></div>
-        <div class="hero-corner hc-tr"></div>
-        <div class="hero-corner hc-bl"></div>
-        <div class="hero-corner hc-br"></div>
-    </div>
-
-    <div class="hero-content">
-        <div class="hero-ornament">
-            <div class="hero-ornament-line"></div>
-            <div class="hero-ornament-diamond"></div>
-            <div class="hero-ornament-line"></div>
-        </div>
-        <div class="hero-pre">Luxury Brand Identity</div>
-        <h1>AURUM</h1>
-        <div class="hero-tagline">Fine Dining &amp; Culinary Excellence</div>
-        <div class="hero-divider">
-            <span></span>
-            <div class="hero-divider-dot"></div>
-            <span></span>
-        </div>
-        <div class="hero-sub">Restaurant Brand Identity &bull; Confidential &bull; 2026</div>
-    </div>
-
-    <div class="hero-scroll">
-        <span>Scroll</span>
-        <div class="scroll-line"></div>
-    </div>
-</section>
-
-<!-- ═══ BRAND STORY ═══ -->
-<section class="brand-story" id="story">
-    <span class="section-number">01</span>
-    <div class="brand-visual reveal">
-        <div class="brand-visual-frame"></div>
-        <div class="bv-glow"></div>
-        <div class="brand-visual-inner">
-            <div class="bv-monogram">A</div>
-            <span class="bv-logo">Aurum</span>
-            <div class="bv-ornament">
-                <div class="bv-ornament-line"></div>
-                <div class="bv-ornament-diamond"></div>
-                <div class="bv-ornament-line"></div>
-            </div>
-            <span class="bv-sub">Fine Dining</span>
-        </div>
-    </div>
-    <div class="brand-text">
-        <div class="reveal">
-            <div class="section-label">The Brand</div>
-            <h2>Where Culinary Art Meets Timeless Elegance</h2>
-        </div>
-        <p class="desc reveal reveal-delay-1">
-            Aurum &mdash; Latin for "gold" &mdash; represents the pinnacle of dining excellence.
-            Every element has been meticulously crafted to evoke refined luxury,
-            from the warm gold palette to the elegant serif typography.
+<!-- ════════════════════════════════════
+     01 — BRAND OVERVIEW
+════════════════════════════════════ -->
+<div class="spread" id="overview">
+    <div class="panel panel-white">
+        <div class="tag">01 &mdash; Brand Overview</div>
+        <h2 class="heading-lg">Where Culinary Art Meets Timeless Elegance</h2>
+        <div class="spacer-md"></div>
+        <p class="body-text">
+            Aurum &mdash; Latin for "gold" &mdash; represents the pinnacle of dining
+            excellence. The brand identity draws from Art Deco geometry, classical
+            European fine dining, and the warmth of candlelit evenings.
         </p>
-        <p class="desc reveal reveal-delay-2" style="margin-top: 20px;">
-            The brand draws from Art Deco geometry, classical European fine dining,
-            and the warmth of candlelit intimacy. It speaks to guests who seek
-            not just a meal, but a transcendent sensory experience.
+        <div class="spacer-md"></div>
+        <p class="body-text">
+            It speaks to discerning guests who seek not just a meal,
+            but a transcendent sensory experience.
         </p>
-        <div class="brand-quote reveal reveal-delay-3">
-            "Every plate is a canvas.<br>Every evening, a masterpiece."
+        <div class="brand-values">
+            <div class="brand-value">
+                <h4>Precision</h4>
+                <p>Every detail is intentional, from kerning to plating.</p>
+            </div>
+            <div class="brand-value">
+                <h4>Timelessness</h4>
+                <p>Classic forms that transcend passing trends.</p>
+            </div>
+            <div class="brand-value">
+                <h4>Restraint</h4>
+                <p>True luxury whispers. Understated elegance over excess.</p>
+            </div>
+            <div class="brand-value">
+                <h4>Sensory</h4>
+                <p>Every touchpoint engages sight, touch, and taste.</p>
+            </div>
         </div>
     </div>
-</section>
+    <div class="panel overview-visual">
+        <div class="overview-monogram">A</div>
+        <div class="overview-logo-display">
+            <div class="overview-logo-main">Aurum</div>
+            <div class="overview-logo-divider"></div>
+            <div class="overview-logo-tag">Fine Dining</div>
+        </div>
+    </div>
+</div>
 
-<!-- ═══ COLOR PALETTE ═══ -->
-<section class="palette-section" id="palette">
-    <span class="section-number">02</span>
-    <div class="reveal">
-        <div class="section-label">Color Palette</div>
-        <h2>A Language of Warmth &amp; Sophistication</h2>
-        <p class="desc">Rich, intimate blacks balanced with warm golds and organic earth tones &mdash; evoking candlelit elegance and culinary depth.</p>
-    </div>
-    <div class="palette-main reveal reveal-delay-1">
-        <div class="palette-swatch" style="background: linear-gradient(135deg, #C9A96E, #D4BC8B);">
-            <div class="palette-swatch-info">
-                <div class="palette-swatch-name">Aurum Gold</div>
-                <div class="palette-swatch-hex">#C9A96E &mdash; Primary</div>
-            </div>
+<!-- ════════════════════════════════════
+     02 — COLOR PALETTE
+════════════════════════════════════ -->
+<div class="color-section" id="colors">
+    <div class="color-header">
+        <div>
+            <div class="tag">02 &mdash; Color Palette</div>
+            <h2 class="heading-lg">A Language of Warmth &amp; Sophistication</h2>
         </div>
-        <div class="palette-swatch" style="background: #050505;">
-            <div class="palette-swatch-info">
-                <div class="palette-swatch-name">Obsidian</div>
-                <div class="palette-swatch-hex">#050505</div>
-            </div>
-        </div>
-        <div class="palette-swatch palette-swatch-light" style="background: #F5F0E8;">
-            <div class="palette-swatch-info">
-                <div class="palette-swatch-name">Ivory Cream</div>
-                <div class="palette-swatch-hex">#F5F0E8</div>
-            </div>
+        <div>
+            <p class="body-text">
+                Rich, intimate blacks balanced with warm golds and organic earth
+                tones. The palette evokes candlelit elegance and culinary richness
+                across all brand touchpoints.
+            </p>
         </div>
     </div>
-    <div class="palette-secondary reveal reveal-delay-2">
-        <div class="palette-swatch" style="background: #A8853C;">
-            <div class="palette-swatch-info">
-                <div class="palette-swatch-name">Deep Gold</div>
-                <div class="palette-swatch-hex">#A8853C</div>
-            </div>
-        </div>
-        <div class="palette-swatch" style="background: #5C1A26;">
-            <div class="palette-swatch-info">
-                <div class="palette-swatch-name">Burgundy</div>
-                <div class="palette-swatch-hex">#5C1A26</div>
-            </div>
-        </div>
-        <div class="palette-swatch" style="background: #3E4D33;">
-            <div class="palette-swatch-info">
-                <div class="palette-swatch-name">Olive</div>
-                <div class="palette-swatch-hex">#3E4D33</div>
-            </div>
-        </div>
-        <div class="palette-swatch" style="background: #1A1A1A;">
-            <div class="palette-swatch-info">
-                <div class="palette-swatch-name">Charcoal</div>
-                <div class="palette-swatch-hex">#1A1A1A</div>
-            </div>
-        </div>
-        <div class="palette-swatch" style="background: #E8DFD0;">
-            <div class="palette-swatch-info">
-                <div class="palette-swatch-name">Warm Sand</div>
-                <div class="palette-swatch-hex">#E8DFD0</div>
-            </div>
-        </div>
-    </div>
-</section>
 
-<!-- ═══ TYPOGRAPHY ═══ -->
-<section class="typo-section" id="typography">
-    <span class="section-number">03</span>
-    <div class="reveal">
-        <div class="section-label">Typography</div>
-        <h2>Typefaces That Speak of Heritage</h2>
-        <p class="desc">A curated pairing of display and body typefaces that balance classical prestige with modern readability.</p>
+    <div class="color-primary-row">
+        <div class="color-swatch color-swatch-tall color-on-dark" style="background: linear-gradient(145deg, #B8956A, #CBAD85);">
+            <div class="color-swatch-meta">
+                <div class="color-swatch-name">Aurum Gold</div>
+                <div class="color-swatch-data">#B8956A &mdash; Primary Brand Color</div>
+            </div>
+        </div>
+        <div class="color-swatch color-swatch-tall color-on-dark" style="background: #111111;">
+            <div class="color-swatch-meta">
+                <div class="color-swatch-name">Obsidian</div>
+                <div class="color-swatch-data">#111111</div>
+            </div>
+        </div>
+        <div class="color-swatch color-swatch-tall color-on-light" style="background: #F6F2EC;">
+            <div class="color-swatch-meta">
+                <div class="color-swatch-name">Ivory</div>
+                <div class="color-swatch-data">#F6F2EC</div>
+            </div>
+        </div>
     </div>
-    <div class="typo-showcase">
-        <div class="typo-card reveal reveal-delay-1">
-            <div class="typo-role">Primary &mdash; Display</div>
-            <div class="typo-large playfair">Playfair<br>Display</div>
-            <div class="typo-alphabet" style="font-family: 'Playfair Display', serif;">
+    <div class="color-secondary-row">
+        <div class="color-swatch color-swatch-short color-on-dark" style="background: #96723F;">
+            <div class="color-swatch-meta">
+                <div class="color-swatch-name">Deep Gold</div>
+                <div class="color-swatch-data">#96723F</div>
+            </div>
+        </div>
+        <div class="color-swatch color-swatch-short color-on-dark" style="background: #5A1E2B;">
+            <div class="color-swatch-meta">
+                <div class="color-swatch-name">Burgundy</div>
+                <div class="color-swatch-data">#5A1E2B</div>
+            </div>
+        </div>
+        <div class="color-swatch color-swatch-short color-on-dark" style="background: #2E3B28;">
+            <div class="color-swatch-meta">
+                <div class="color-swatch-name">Forest</div>
+                <div class="color-swatch-data">#2E3B28</div>
+            </div>
+        </div>
+        <div class="color-swatch color-swatch-short color-on-dark" style="background: #1C2333;">
+            <div class="color-swatch-meta">
+                <div class="color-swatch-name">Navy</div>
+                <div class="color-swatch-data">#1C2333</div>
+            </div>
+        </div>
+        <div class="color-swatch color-swatch-short color-on-light" style="background: #EDE6DA;">
+            <div class="color-swatch-meta">
+                <div class="color-swatch-name">Sand</div>
+                <div class="color-swatch-data">#EDE6DA</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="color-specs">
+        <div class="color-spec">
+            <div class="color-spec-swatch" style="background: #B8956A;"></div>
+            <h5>Aurum Gold</h5>
+            <div class="color-spec-row"><span class="color-spec-label">HEX</span><span>#B8956A</span></div>
+            <div class="color-spec-row"><span class="color-spec-label">RGB</span><span>184, 149, 106</span></div>
+            <div class="color-spec-row"><span class="color-spec-label">CMYK</span><span>22, 32, 55, 5</span></div>
+            <div class="color-spec-row"><span class="color-spec-label">Pantone</span><span>7406 C</span></div>
+        </div>
+        <div class="color-spec">
+            <div class="color-spec-swatch" style="background: #111111;"></div>
+            <h5>Obsidian</h5>
+            <div class="color-spec-row"><span class="color-spec-label">HEX</span><span>#111111</span></div>
+            <div class="color-spec-row"><span class="color-spec-label">RGB</span><span>17, 17, 17</span></div>
+            <div class="color-spec-row"><span class="color-spec-label">CMYK</span><span>72, 66, 65, 80</span></div>
+            <div class="color-spec-row"><span class="color-spec-label">Pantone</span><span>Black 6 C</span></div>
+        </div>
+        <div class="color-spec">
+            <div class="color-spec-swatch" style="background: #F6F2EC; border: 1px solid #ddd;"></div>
+            <h5>Ivory</h5>
+            <div class="color-spec-row"><span class="color-spec-label">HEX</span><span>#F6F2EC</span></div>
+            <div class="color-spec-row"><span class="color-spec-label">RGB</span><span>246, 242, 236</span></div>
+            <div class="color-spec-row"><span class="color-spec-label">CMYK</span><span>3, 3, 6, 0</span></div>
+            <div class="color-spec-row"><span class="color-spec-label">Pantone</span><span>7527 C</span></div>
+        </div>
+    </div>
+</div>
+
+<!-- ════════════════════════════════════
+     03 — TYPOGRAPHY
+════════════════════════════════════ -->
+<div class="type-section" id="type">
+    <div class="type-header">
+        <div>
+            <div class="tag">03 &mdash; Typography</div>
+            <h2 class="heading-lg">Typefaces That Speak of Heritage</h2>
+        </div>
+        <div>
+            <p class="body-text">
+                A curated pairing of display and body typefaces that balance
+                classical prestige with modern readability. Maximum two
+                typefaces per composition.
+            </p>
+        </div>
+    </div>
+
+    <div class="type-showcase">
+        <div class="type-card">
+            <div class="type-face-name">Primary &mdash; Display</div>
+            <div class="type-sample type-sample-playfair">Playfair<br>Display</div>
+            <div class="type-alphabet" style="font-family: 'Playfair Display', serif;">
                 ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>
                 abcdefghijklmnopqrstuvwxyz<br>
-                0123456789 &amp; !? . , ; :
+                0123456789
             </div>
-            <div class="typo-weights">
-                <div class="typo-weight-item">
-                    <span class="typo-weight-char" style="font-family: 'Playfair Display', serif; font-weight: 400;">Ag</span>
-                    <span class="typo-weight-name">Regular</span>
+            <div class="type-weights-row">
+                <div class="type-weight-sample">
+                    <span class="type-weight-char" style="font-family: 'Playfair Display', serif; font-weight: 400;">Ag</span>
+                    <span class="type-weight-label">Regular</span>
                 </div>
-                <div class="typo-weight-item">
-                    <span class="typo-weight-char" style="font-family: 'Playfair Display', serif; font-weight: 600;">Ag</span>
-                    <span class="typo-weight-name">SemiBold</span>
+                <div class="type-weight-sample">
+                    <span class="type-weight-char" style="font-family: 'Playfair Display', serif; font-weight: 600;">Ag</span>
+                    <span class="type-weight-label">SemiBold</span>
                 </div>
-                <div class="typo-weight-item">
-                    <span class="typo-weight-char" style="font-family: 'Playfair Display', serif; font-weight: 700;">Ag</span>
-                    <span class="typo-weight-name">Bold</span>
+                <div class="type-weight-sample">
+                    <span class="type-weight-char" style="font-family: 'Playfair Display', serif; font-weight: 700;">Ag</span>
+                    <span class="type-weight-label">Bold</span>
                 </div>
-                <div class="typo-weight-item">
-                    <span class="typo-weight-char" style="font-family: 'Playfair Display', serif; font-weight: 400; font-style: italic;">Ag</span>
-                    <span class="typo-weight-name">Italic</span>
+                <div class="type-weight-sample">
+                    <span class="type-weight-char" style="font-family: 'Playfair Display', serif; font-style: italic;">Ag</span>
+                    <span class="type-weight-label">Italic</span>
                 </div>
             </div>
         </div>
-        <div class="typo-card reveal reveal-delay-2">
-            <div class="typo-role">Secondary &mdash; Body</div>
-            <div class="typo-large cormorant">Cormorant<br>Garamond</div>
-            <div class="typo-alphabet" style="font-family: 'Cormorant Garamond', serif;">
+        <div class="type-card">
+            <div class="type-face-name">Secondary &mdash; Body</div>
+            <div class="type-sample type-sample-cormorant">Cormorant<br>Garamond</div>
+            <div class="type-alphabet" style="font-family: 'Cormorant Garamond', serif;">
                 ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>
                 abcdefghijklmnopqrstuvwxyz<br>
-                0123456789 &amp; !? . , ; :
+                0123456789
             </div>
-            <div class="typo-weights">
-                <div class="typo-weight-item">
-                    <span class="typo-weight-char" style="font-family: 'Cormorant Garamond', serif; font-weight: 300;">Ag</span>
-                    <span class="typo-weight-name">Light</span>
+            <div class="type-weights-row">
+                <div class="type-weight-sample">
+                    <span class="type-weight-char" style="font-family: 'Cormorant Garamond', serif; font-weight: 300;">Ag</span>
+                    <span class="type-weight-label">Light</span>
                 </div>
-                <div class="typo-weight-item">
-                    <span class="typo-weight-char" style="font-family: 'Cormorant Garamond', serif; font-weight: 400;">Ag</span>
-                    <span class="typo-weight-name">Regular</span>
+                <div class="type-weight-sample">
+                    <span class="type-weight-char" style="font-family: 'Cormorant Garamond', serif; font-weight: 400;">Ag</span>
+                    <span class="type-weight-label">Regular</span>
                 </div>
-                <div class="typo-weight-item">
-                    <span class="typo-weight-char" style="font-family: 'Cormorant Garamond', serif; font-weight: 600;">Ag</span>
-                    <span class="typo-weight-name">SemiBold</span>
+                <div class="type-weight-sample">
+                    <span class="type-weight-char" style="font-family: 'Cormorant Garamond', serif; font-weight: 600;">Ag</span>
+                    <span class="type-weight-label">SemiBold</span>
                 </div>
-                <div class="typo-weight-item">
-                    <span class="typo-weight-char" style="font-family: 'Cormorant Garamond', serif; font-weight: 300; font-style: italic;">Ag</span>
-                    <span class="typo-weight-name">Light Italic</span>
+                <div class="type-weight-sample">
+                    <span class="type-weight-char" style="font-family: 'Cormorant Garamond', serif; font-weight: 300; font-style: italic;">Ag</span>
+                    <span class="type-weight-label">Light Italic</span>
                 </div>
-            </div>
-        </div>
-        <div class="typo-scale reveal reveal-delay-3">
-            <div class="typo-role" style="margin-bottom: 30px;">Type Scale</div>
-            <div class="typo-scale-row">
-                <span class="typo-scale-label">Display</span>
-                <span class="typo-scale-sample" style="font-size: 48px;">The Art of Dining</span>
-            </div>
-            <div class="typo-scale-row">
-                <span class="typo-scale-label">Heading 1</span>
-                <span class="typo-scale-sample" style="font-size: 36px;">Culinary Excellence</span>
-            </div>
-            <div class="typo-scale-row">
-                <span class="typo-scale-label">Heading 2</span>
-                <span class="typo-scale-sample" style="font-size: 28px;">Seasonal Tasting Menu</span>
-            </div>
-            <div class="typo-scale-row">
-                <span class="typo-scale-label">Heading 3</span>
-                <span class="typo-scale-sample" style="font-size: 22px;">Reserve Your Evening</span>
-            </div>
-            <div class="typo-scale-row">
-                <span class="typo-scale-label">Body</span>
-                <span class="typo-scale-sample" style="font-size: 16px; font-family: 'Cormorant Garamond', serif; font-weight: 300; color: rgba(245,240,232,0.5);">An intimate evening of extraordinary flavours and impeccable service.</span>
-            </div>
-            <div class="typo-scale-row">
-                <span class="typo-scale-label">Caption</span>
-                <span class="typo-scale-sample" style="font-size: 11px; font-family: 'Montserrat', sans-serif; font-weight: 200; letter-spacing: 3px; text-transform: uppercase; color: rgba(245,240,232,0.35);">Reservations Required</span>
             </div>
         </div>
     </div>
-</section>
 
-<!-- ═══ LOGO SYSTEM ═══ -->
-<section class="logo-section" id="logo">
-    <span class="section-number">04</span>
-    <div class="reveal">
-        <div class="section-label">Logo System</div>
-        <h2>Versatile Identity, Unwavering Elegance</h2>
-        <p class="desc">The logo system adapts across contexts while maintaining its refined character. Three primary versions and four submarks provide complete flexibility.</p>
-    </div>
-    <div class="logo-primary reveal reveal-delay-1">
-        <div class="logo-variant lv-dark">
-            <span class="lv-text">Aurum</span>
-            <div class="lv-orn">
-                <div class="lv-orn-line"></div>
-                <div class="lv-orn-diamond"></div>
-                <div class="lv-orn-line"></div>
-            </div>
-            <span class="lv-sub">Fine Dining</span>
-            <span class="lv-label">Primary / Dark</span>
+    <div class="type-scale">
+        <div class="type-scale-title">Type Scale</div>
+        <div class="scale-row">
+            <span class="scale-name">Display</span>
+            <span class="scale-size">64 / 72</span>
+            <span class="scale-sample" style="font-size: 42px;">The Art of Dining</span>
         </div>
-        <div class="logo-variant lv-cream">
-            <span class="lv-text">Aurum</span>
-            <div class="lv-orn">
-                <div class="lv-orn-line"></div>
-                <div class="lv-orn-diamond"></div>
-                <div class="lv-orn-line"></div>
-            </div>
-            <span class="lv-sub">Fine Dining</span>
-            <span class="lv-label">Reversed / Light</span>
+        <div class="scale-row">
+            <span class="scale-name">Heading 1</span>
+            <span class="scale-size">48 / 56</span>
+            <span class="scale-sample" style="font-size: 32px;">Culinary Excellence</span>
         </div>
-        <div class="logo-variant lv-gold-bg">
-            <span class="lv-text">Aurum</span>
-            <div class="lv-orn">
-                <div class="lv-orn-line"></div>
-                <div class="lv-orn-diamond"></div>
-                <div class="lv-orn-line"></div>
-            </div>
-            <span class="lv-sub">Fine Dining</span>
-            <span class="lv-label">Gold Accent</span>
+        <div class="scale-row">
+            <span class="scale-name">Heading 2</span>
+            <span class="scale-size">32 / 40</span>
+            <span class="scale-sample" style="font-size: 24px;">Seasonal Tasting Menu</span>
+        </div>
+        <div class="scale-row">
+            <span class="scale-name">Heading 3</span>
+            <span class="scale-size">24 / 32</span>
+            <span class="scale-sample" style="font-size: 20px;">Reserve Your Evening</span>
+        </div>
+        <div class="scale-row">
+            <span class="scale-name">Body</span>
+            <span class="scale-size">16 / 28</span>
+            <span class="scale-sample" style="font-size: 16px; font-family: 'Cormorant Garamond', serif; font-weight: 300; color: var(--gray-500);">An intimate evening of extraordinary flavours.</span>
+        </div>
+        <div class="scale-row">
+            <span class="scale-name">Caption</span>
+            <span class="scale-size">10 / 16</span>
+            <span class="scale-sample" style="font-size: 10px; font-family: 'Inter', sans-serif; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: var(--gray-400);">Reservations Required</span>
         </div>
     </div>
-    <div class="logo-submarks reveal reveal-delay-2">
-        <div class="submark">
-            <span class="submark-monogram">A</span>
-            <span class="submark-label">Monogram</span>
-        </div>
-        <div class="submark">
-            <div class="submark-icon"><span>A</span></div>
-            <span class="submark-label">Icon Mark</span>
-        </div>
-        <div class="submark">
-            <span class="submark-wordmark">Aurum</span>
-            <span class="submark-label">Wordmark</span>
-        </div>
-        <div class="submark">
-            <div class="submark-badge">
-                <span>Aurum</span>
-                <span>Est. 2026</span>
-            </div>
-            <span class="submark-label">Badge</span>
-        </div>
-    </div>
-</section>
+</div>
 
-<!-- ═══ PATTERNS ═══ -->
-<section class="patterns-section" id="patterns">
-    <span class="section-number">05</span>
-    <div class="reveal">
-        <div class="section-label">Brand Patterns</div>
-        <h2>Signature Textures &amp; Motifs</h2>
-        <p class="desc">Custom geometric patterns inspired by Art Deco architecture serve as secondary brand elements across collateral, packaging, and interiors.</p>
-    </div>
-    <div class="patterns-grid reveal reveal-delay-1">
-        <div class="pattern-tile pattern-grid-lines">
-            <div class="pattern-tile-label">Geometric Grid</div>
+<!-- ════════════════════════════════════
+     04 — LOGO SYSTEM
+════════════════════════════════════ -->
+<div class="logo-section" id="logos">
+    <div class="logo-header">
+        <div>
+            <div class="tag">04 &mdash; Logo System</div>
+            <h2 class="heading-lg">Versatile Identity, Unwavering Standard</h2>
         </div>
-        <div class="pattern-tile pattern-deco">
-            <div class="pattern-deco-center">
-                <div class="pattern-deco-ring pdr-1"></div>
-                <div class="pattern-deco-ring pdr-2"></div>
-                <div class="pattern-deco-ring pdr-3"></div>
-            </div>
-            <div class="pattern-tile-label">Art Deco Rings</div>
-        </div>
-        <div class="pattern-tile pattern-herringbone">
-            <div class="pattern-tile-label">Herringbone Mark</div>
+        <div>
+            <p class="body-text">
+                The logo system includes three primary lockups and four submarks,
+                providing complete flexibility across dark, light, and accent
+                backgrounds while maintaining brand integrity.
+            </p>
         </div>
     </div>
-</section>
 
-<!-- ═══ APPLICATIONS ═══ -->
-<section class="apps-section" id="applications">
-    <span class="section-number">06</span>
-    <div class="reveal">
-        <div class="section-label">Brand Applications</div>
-        <h2>Identity Brought to Life</h2>
-        <p class="desc">Every touchpoint reinforces the luxury experience &mdash; from the weight of a business card to the glow of exterior signage at dusk.</p>
+    <div class="logo-primary-grid">
+        <div class="logo-cell lc-dark">
+            <span class="lc-text">Aurum</span>
+            <div class="lc-line"></div>
+            <span class="lc-sub">Fine Dining</span>
+            <span class="logo-cell-label">Primary / Dark Background</span>
+        </div>
+        <div class="logo-cell lc-cream">
+            <span class="lc-text">Aurum</span>
+            <div class="lc-line"></div>
+            <span class="lc-sub">Fine Dining</span>
+            <span class="logo-cell-label">Reversed / Light Background</span>
+        </div>
+        <div class="logo-cell lc-gold">
+            <span class="lc-text">Aurum</span>
+            <div class="lc-line"></div>
+            <span class="lc-sub">Fine Dining</span>
+            <span class="logo-cell-label">Gold Accent</span>
+        </div>
     </div>
-    <div class="apps-hero reveal reveal-delay-1">
+    <div class="logo-sub-grid">
+        <div class="submark-cell">
+            <span class="sm-monogram">A</span>
+            <span class="submark-cell-label">Monogram</span>
+        </div>
+        <div class="submark-cell">
+            <div class="sm-icon"><span>A</span></div>
+            <span class="submark-cell-label">Icon Mark</span>
+        </div>
+        <div class="submark-cell">
+            <span class="sm-wordmark">Aurum</span>
+            <span class="submark-cell-label">Wordmark</span>
+        </div>
+        <div class="submark-cell">
+            <div class="sm-badge">
+                <span class="sm-badge-name">Aurum</span>
+                <span class="sm-badge-year">Est. 2026</span>
+            </div>
+            <span class="submark-cell-label">Badge</span>
+        </div>
+    </div>
+</div>
+
+<!-- Clear Space & Don'ts -->
+<div class="clearspace">
+    <div class="tag">04.1 &mdash; Logo Usage</div>
+    <h2 class="heading-lg">Clear Space &amp; Restrictions</h2>
+    <div class="clearspace-grid">
+        <div class="clearspace-demo">
+            <div class="clearspace-logo">
+                Aurum
+                <span class="cs-marker cs-top">1x</span>
+                <span class="cs-marker cs-left">1x</span>
+            </div>
+        </div>
+        <div class="clearspace-donts">
+            <div class="donts-title">Do Not</div>
+            <div class="donts-grid">
+                <div class="dont-item">
+                    <div class="dont-visual dont-stretch">Aurum</div>
+                    <div class="dont-label">Stretch or distort</div>
+                </div>
+                <div class="dont-item">
+                    <div class="dont-visual dont-rotate">Aurum</div>
+                    <div class="dont-label">Rotate at angles</div>
+                </div>
+                <div class="dont-item">
+                    <div class="dont-visual dont-shadow">Aurum</div>
+                    <div class="dont-label">Add drop shadows</div>
+                </div>
+                <div class="dont-item">
+                    <div class="dont-visual dont-outline">Aurum</div>
+                    <div class="dont-label">Use as outline</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ════════════════════════════════════
+     05 — APPLICATIONS
+════════════════════════════════════ -->
+<div class="apps-section" id="apps">
+    <div class="apps-header">
+        <div>
+            <div class="tag tag-dark">05 &mdash; Applications</div>
+            <h2 class="heading-lg" style="color: var(--cream);">Identity in Context</h2>
+        </div>
+        <div>
+            <p class="body-text body-text-light">
+                Every touchpoint reinforces the luxury experience &mdash; from the
+                weight of a business card to the glow of exterior signage at dusk.
+                Material choices are as important as visual design.
+            </p>
+        </div>
+    </div>
+
+    <div class="apps-grid">
         <div class="app-card">
-            <div class="app-preview bcard-preview">
+            <div class="app-preview mock-bcard">
                 <div class="bcard">
-                    <div class="bcard-name">Aurum</div>
-                    <div class="bcard-orn">
-                        <div class="bcard-orn-line"></div>
-                        <div class="bcard-orn-d"></div>
-                        <div class="bcard-orn-line"></div>
-                    </div>
+                    <div class="bcard-logo">Aurum</div>
+                    <div class="bcard-line"></div>
                     <div class="bcard-sub">Fine Dining</div>
-                    <div class="bcard-contact">
+                    <div class="bcard-info">
                         <span>123 Gold Avenue, New York</span>
                         <span>+1 (212) 555-0198</span>
                         <span>reservations@aurum.com</span>
                     </div>
                 </div>
             </div>
-            <div class="app-info">
-                <div class="app-info-title">Business Card</div>
-                <div class="app-info-desc">700gsm matte black stock with gold foil stamping, blind embossed border detail, and painted gold edges</div>
+            <div class="app-meta">
+                <div class="app-meta-title">Business Card</div>
+                <div class="app-meta-desc">700gsm Colorplan Ebony with gold foil stamp, blind deboss border, and gilded edges</div>
             </div>
         </div>
+
         <div class="app-card">
-            <div class="app-preview menu-preview">
-                <div class="menu-card">
+            <div class="app-preview mock-menu">
+                <div class="menu">
                     <div class="menu-head">
-                        <div class="menu-head-logo">Aurum</div>
-                        <div class="menu-head-sub">Tasting Menu</div>
+                        <div class="menu-head-name">Aurum</div>
+                        <div class="menu-head-type">Tasting Menu</div>
                     </div>
                     <div class="menu-cat">First Course</div>
-                    <div class="menu-item">
-                        <span class="menu-item-name">Hamachi Crudo</span>
-                        <span class="menu-item-dots"></span>
-                        <span class="menu-item-price">36</span>
+                    <div class="menu-row">
+                        <span class="menu-row-name">Hamachi Crudo</span>
+                        <span class="menu-row-dots"></span>
+                        <span class="menu-row-price">36</span>
                     </div>
-                    <div class="menu-item">
-                        <span class="menu-item-name">Foie Gras Torchon</span>
-                        <span class="menu-item-dots"></span>
-                        <span class="menu-item-price">42</span>
+                    <div class="menu-row">
+                        <span class="menu-row-name">Foie Gras Torchon</span>
+                        <span class="menu-row-dots"></span>
+                        <span class="menu-row-price">42</span>
                     </div>
                     <div class="menu-cat">Main Course</div>
-                    <div class="menu-item">
-                        <span class="menu-item-name">Wagyu A5 Tenderloin</span>
-                        <span class="menu-item-dots"></span>
-                        <span class="menu-item-price">185</span>
+                    <div class="menu-row">
+                        <span class="menu-row-name">Wagyu A5 Tenderloin</span>
+                        <span class="menu-row-dots"></span>
+                        <span class="menu-row-price">185</span>
                     </div>
-                    <div class="menu-item">
-                        <span class="menu-item-name">Truffle Risotto</span>
-                        <span class="menu-item-dots"></span>
-                        <span class="menu-item-price">68</span>
+                    <div class="menu-row">
+                        <span class="menu-row-name">Truffle Risotto</span>
+                        <span class="menu-row-dots"></span>
+                        <span class="menu-row-price">68</span>
                     </div>
                 </div>
             </div>
-            <div class="app-info">
-                <div class="app-info-title">Menu Design</div>
-                <div class="app-info-desc">Uncoated cotton stock with letterpress gold accents, hand-stitched leather binding, and embossed crest</div>
+            <div class="app-meta">
+                <div class="app-meta-title">Menu Design</div>
+                <div class="app-meta-desc">Crane Lettra Pearl White with letterpress gold accents and leather-bound cover</div>
             </div>
         </div>
-    </div>
-    <div class="apps-row2 reveal reveal-delay-2">
+
         <div class="app-card">
-            <div class="app-preview sign-preview">
-                <div class="sign-text">
-                    <div class="sign-main">Aurum</div>
-                    <div class="sign-orn">
-                        <div class="sign-orn-line"></div>
-                        <div class="sign-orn-d"></div>
-                        <div class="sign-orn-line"></div>
-                    </div>
+            <div class="app-preview mock-sign">
+                <div class="sign-display">
+                    <div class="sign-name">Aurum</div>
+                    <div class="sign-line"></div>
                     <div class="sign-sub">Fine Dining</div>
                 </div>
             </div>
-            <div class="app-info">
-                <div class="app-info-title">Exterior Signage</div>
-                <div class="app-info-desc">Backlit brushed brass dimensional lettering on dark limestone facade</div>
+            <div class="app-meta">
+                <div class="app-meta-title">Exterior Signage</div>
+                <div class="app-meta-desc">Backlit brushed brass dimensional letters on dark limestone facade, warm LED (2700K)</div>
             </div>
         </div>
+
         <div class="app-card">
-            <div class="app-preview coaster-preview">
-                <div class="coaster">
-                    <span class="coaster-text">A</span>
-                    <span class="coaster-yr">Est. 2026</span>
+            <div class="app-preview mock-stationery">
+                <div class="stationery-set">
+                    <div class="stat-envelope">
+                        <div class="stat-envelope-seal"><span>A</span></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-name">Aurum</div>
+                        <div class="stat-card-line"></div>
+                        <div class="stat-card-sub">Fine Dining</div>
+                    </div>
                 </div>
             </div>
-            <div class="app-info">
-                <div class="app-info-title">Coaster</div>
-                <div class="app-info-desc">Heavyweight black pulpboard with debossed gold monogram</div>
-            </div>
-        </div>
-        <div class="app-card">
-            <div class="app-preview envelope-preview">
-                <div class="envelope">
-                    <div class="envelope-seal"><span>A</span></div>
-                </div>
-            </div>
-            <div class="app-info">
-                <div class="app-info-title">Stationery</div>
-                <div class="app-info-desc">Crane Lettra envelope with gold wax seal and blind embossed return address</div>
+            <div class="app-meta">
+                <div class="app-meta-title">Stationery Suite</div>
+                <div class="app-meta-desc">Matching envelope with gold wax seal, business card on Ebony Colorplan stock</div>
             </div>
         </div>
     </div>
-</section>
+</div>
 
-<!-- ═══ BRAND PRINCIPLES ═══ -->
-<section class="principles-section">
-    <span class="section-number">07</span>
-    <div class="reveal">
-        <div class="section-label">Brand Principles</div>
-        <h2>The Pillars of Aurum</h2>
-        <p class="desc">Four principles that govern every creative decision within the brand system.</p>
-    </div>
-    <div class="principles-grid">
-        <div class="principle reveal reveal-delay-1">
-            <div class="principle-num">I</div>
-            <h4>Precision</h4>
-            <p>Every detail is intentional. From kerning to plating, precision defines the experience.</p>
+<!-- ════════════════════════════════════
+     06 — PHOTOGRAPHY
+════════════════════════════════════ -->
+<div class="photo-section" id="photography">
+    <div class="photo-header">
+        <div>
+            <div class="tag">06 &mdash; Photography</div>
+            <h2 class="heading-lg">Visual Mood &amp; Art Direction</h2>
         </div>
-        <div class="principle reveal reveal-delay-2">
-            <div class="principle-num">II</div>
-            <h4>Timelessness</h4>
-            <p>Classic forms transcend trends. The identity must feel as commanding in a decade as today.</p>
-        </div>
-        <div class="principle reveal reveal-delay-3">
-            <div class="principle-num">III</div>
-            <h4>Restraint</h4>
-            <p>True luxury whispers. White space, muted palettes, and understated elegance over excess.</p>
-        </div>
-        <div class="principle reveal reveal-delay-4">
-            <div class="principle-num">IV</div>
-            <h4>Sensory</h4>
-            <p>Every touchpoint engages the senses. Texture, weight, light, and material speak before a word is read.</p>
+        <div>
+            <p class="body-text">
+                Photography should capture intimate, low-light environments with warm
+                tones, shallow depth of field, and a reverence for texture and detail.
+                Never over-lit. Never over-processed.
+            </p>
         </div>
     </div>
-</section>
 
-<!-- ═══ PHOTOGRAPHY ═══ -->
-<section class="photo-section">
-    <span class="section-number">08</span>
-    <div class="reveal">
-        <div class="section-label">Photography Direction</div>
-        <h2>Visual Mood &amp; Atmosphere</h2>
-        <p class="desc">Intimate, low-light environments. Warm tones. Shallow depth of field. A reverence for texture and detail.</p>
-    </div>
-    <div class="photo-mosaic reveal reveal-delay-1">
-        <div class="photo-tile pt-1">
-            <div class="photo-tile-bg"></div>
-            <div class="photo-tile-content"><span>Ambient Interior</span></div>
-            <div class="photo-tile-overlay"><span>Hero / Environment</span></div>
+    <div class="photo-grid">
+        <div class="photo-cell pc-1">
+            <div class="photo-cell-bg"></div>
+            <div class="photo-cell-text">Ambient Interior</div>
+            <div class="photo-cell-tag">Hero / Environment</div>
         </div>
-        <div class="photo-tile pt-2">
-            <div class="photo-tile-bg"></div>
-            <div class="photo-tile-content"><span>Plated Dish</span></div>
-            <div class="photo-tile-overlay"><span>Culinary Detail</span></div>
+        <div class="photo-cell pc-2">
+            <div class="photo-cell-bg"></div>
+            <div class="photo-cell-text">Plated Dish</div>
+            <div class="photo-cell-tag">Culinary</div>
         </div>
-        <div class="photo-tile pt-3">
-            <div class="photo-tile-bg"></div>
-            <div class="photo-tile-content"><span>Wine Pour</span></div>
-            <div class="photo-tile-overlay"><span>Beverage</span></div>
+        <div class="photo-cell pc-3">
+            <div class="photo-cell-bg"></div>
+            <div class="photo-cell-text">Wine Pour</div>
+            <div class="photo-cell-tag">Beverage</div>
         </div>
-        <div class="photo-tile pt-4">
-            <div class="photo-tile-bg"></div>
-            <div class="photo-tile-content"><span>Herb Close-Up</span></div>
-            <div class="photo-tile-overlay"><span>Ingredients</span></div>
+        <div class="photo-cell pc-4">
+            <div class="photo-cell-bg"></div>
+            <div class="photo-cell-text">Herb Close-Up</div>
+            <div class="photo-cell-tag">Ingredients</div>
         </div>
-        <div class="photo-tile pt-5">
-            <div class="photo-tile-bg"></div>
-            <div class="photo-tile-content"><span>Table Setting</span></div>
-            <div class="photo-tile-overlay"><span>Tablescaping</span></div>
+        <div class="photo-cell pc-5">
+            <div class="photo-cell-bg"></div>
+            <div class="photo-cell-text">Table Setting</div>
+            <div class="photo-cell-tag">Tablescaping</div>
         </div>
     </div>
-    <div class="photo-direction reveal reveal-delay-2">
-        <div class="photo-dir-item">
+
+    <div class="photo-rules">
+        <div class="photo-rule">
             <h4>Lighting</h4>
-            <p>Natural and candlelit. Warm colour temperature (2700-3200K). Deep shadows with golden highlights. No flash.</p>
+            <p>Natural and candlelit. Warm colour temperature (2700&ndash;3200K). Deep shadows with golden highlights. No flash, no overhead fluorescent.</p>
         </div>
-        <div class="photo-dir-item">
+        <div class="photo-rule">
             <h4>Composition</h4>
-            <p>Overhead and 45-degree angles. Negative space as a design element. Asymmetric balance. Shallow depth of field.</p>
+            <p>Overhead and 45&deg; angles. Negative space as a design element. Asymmetric balance. Shallow depth of field (f/1.8&ndash;2.8).</p>
         </div>
-        <div class="photo-dir-item">
+        <div class="photo-rule">
             <h4>Post-Processing</h4>
-            <p>Muted shadows, lifted blacks. Warm split-toning. Subtle film grain. Never over-saturated or artificially sharp.</p>
+            <p>Muted shadows, lifted blacks. Warm split-toning. Subtle film grain. Never over-saturated, never artificially sharpened.</p>
         </div>
     </div>
-</section>
+</div>
 
-<!-- ═══ GUIDELINES ═══ -->
-<section class="guide-section" id="guidelines">
-    <span class="section-number">09</span>
-    <div class="reveal">
-        <div class="section-label">Brand Guidelines</div>
-        <h2>Rules of Engagement</h2>
-        <p class="desc">Essential rules ensuring the Aurum identity is applied with consistency and care across every medium.</p>
+<!-- ════════════════════════════════════
+     07 — GUIDELINES
+════════════════════════════════════ -->
+<div class="guidelines-section" id="rules">
+    <div class="guidelines-header">
+        <div>
+            <div class="tag">07 &mdash; Brand Guidelines</div>
+            <h2 class="heading-lg">Standards &amp; Specifications</h2>
+        </div>
+        <div>
+            <p class="body-text">
+                Essential rules ensuring the Aurum identity is applied
+                with consistency and care across every medium and touchpoint.
+                Deviations require approval from brand management.
+            </p>
+        </div>
     </div>
-    <div class="guide-grid">
-        <div class="guide-block reveal reveal-delay-1">
+
+    <div class="guidelines-grid">
+        <div class="guide-card">
             <h4>Logo Usage</h4>
             <ul>
-                <li>Minimum clear space: 1.5x the cap height of "A" on all sides</li>
-                <li>Never stretch, rotate, add drop shadows, or apply effects</li>
-                <li>Only approved color pairings &mdash; no arbitrary combinations</li>
-                <li>Minimum size: 30mm print / 120px digital</li>
-                <li>Always center-aligned; never left or right aligned in isolation</li>
+                <li>Minimum clear space: 1.5x cap height of "A" on all sides</li>
+                <li>Never stretch, rotate, or apply visual effects</li>
+                <li>Only use approved color combinations as specified</li>
+                <li>Minimum reproduction size: 30mm (print), 120px (digital)</li>
+                <li>Always center-aligned when used in isolation</li>
             </ul>
         </div>
-        <div class="guide-block reveal reveal-delay-2">
+        <div class="guide-card">
             <h4>Color Application</h4>
             <ul>
-                <li>Primary: Gold on Black for signage, digital, and hero applications</li>
-                <li>Secondary: Black on Cream for menus, invitations, and print collateral</li>
-                <li>Accent colours (Burgundy, Olive) at maximum 10% surface area</li>
-                <li>Gold gradients permitted only in digital and backlit applications</li>
-                <li>Pantone 7406 C for print gold; RAL 1036 for architectural finishes</li>
+                <li>Primary: Gold on Black for signage, digital, and hero assets</li>
+                <li>Secondary: Black on Ivory for menus and print collateral</li>
+                <li>Accent colors (Burgundy, Forest, Navy) max 10% surface area</li>
+                <li>Print gold: Pantone 7406 C. Foil: Kurz Luxor 220</li>
+                <li>Architectural finishes: RAL 1036 Pearl Gold</li>
             </ul>
         </div>
-        <div class="guide-block reveal reveal-delay-3">
-            <h4>Typography Rules</h4>
+        <div class="guide-card">
+            <h4>Typography</h4>
             <ul>
-                <li>Headlines: Playfair Display &mdash; uppercase with generous tracking</li>
-                <li>Subheads: Cormorant Garamond &mdash; italic or sentence case</li>
-                <li>Body: Montserrat ExtraLight (200) for digital, Light (300) for print</li>
-                <li>Maximum two typefaces per composition</li>
-                <li>Minimum body size: 14px digital, 9pt print</li>
+                <li>Headlines: Playfair Display, uppercase, generous tracking</li>
+                <li>Subheads: Cormorant Garamond, italic or sentence case</li>
+                <li>Body: Inter Light (300) for digital, Regular (400) for print</li>
+                <li>Maximum two typefaces per single composition</li>
+                <li>Minimum body text: 14px (digital), 9pt (print)</li>
             </ul>
         </div>
-        <div class="guide-block reveal reveal-delay-4">
+        <div class="guide-card">
             <h4>Tone of Voice</h4>
             <ul>
-                <li>Sophisticated but warm &mdash; never pretentious or exclusionary</li>
+                <li>Sophisticated but warm &mdash; never pretentious</li>
                 <li>Concise and intentional &mdash; every word earns its place</li>
-                <li>Evocative language that engages all five senses</li>
+                <li>Evocative sensory language: texture, warmth, aroma</li>
                 <li>First person plural ("we invite you") for intimacy</li>
-                <li>Short sentences. Quiet confidence. No exclamation marks.</li>
+                <li>Short sentences. Quiet confidence. No exclamation marks</li>
             </ul>
         </div>
     </div>
-</section>
+</div>
 
-<!-- ═══ FOOTER ═══ -->
-<footer class="footer">
-    <div class="footer-logo">Aurum</div>
-    <div class="footer-tagline">Fine Dining & Culinary Excellence</div>
-    <div class="footer-ornament">
-        <div class="footer-orn-line"></div>
-        <div class="footer-orn-d"></div>
-        <div class="footer-orn-line"></div>
+<!-- ════════════════════════════════════
+     CLOSING
+════════════════════════════════════ -->
+<footer class="closing">
+    <div class="closing-logo">Aurum</div>
+    <div class="closing-line"></div>
+    <div class="closing-tagline">Fine Dining & Culinary Excellence</div>
+    <div class="closing-credits">
+        Brand Identity Guidelines<br>
+        Confidential &mdash; Prepared for Client Review<br>
+        May 2026
     </div>
-    <div class="footer-credits">Brand Identity &bull; Confidential &bull; Prepared for Client Review &bull; 2026</div>
 </footer>
-
-<script>
-    // Preloader
-    window.addEventListener('load', () => {
-        setTimeout(() => {
-            document.getElementById('preloader').classList.add('done');
-        }, 2000);
-    });
-
-    // Navbar
-    const nav = document.getElementById('navbar');
-    window.addEventListener('scroll', () => {
-        nav.classList.toggle('scrolled', window.scrollY > 80);
-    });
-
-    // Particles
-    const particleContainer = document.getElementById('particles');
-    for (let i = 0; i < 30; i++) {
-        const p = document.createElement('div');
-        p.classList.add('particle');
-        p.style.left = Math.random() * 100 + '%';
-        p.style.top = Math.random() * 100 + '%';
-        p.style.animationDelay = Math.random() * 4 + 's';
-        p.style.animationDuration = (3 + Math.random() * 3) + 's';
-        p.style.width = (1 + Math.random() * 2) + 'px';
-        p.style.height = p.style.width;
-        particleContainer.appendChild(p);
-    }
-
-    // Scroll reveals
-    const revealObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-            }
-        });
-    }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
-
-    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-
-    // Smooth scroll
-    document.querySelectorAll('.nav-links a').forEach(link => {
-        link.addEventListener('click', (e) => {
-            e.preventDefault();
-            const target = document.querySelector(link.getAttribute('href'));
-            if (target) target.scrollIntoView({ behavior: 'smooth' });
-        });
-    });
-
-    // Parallax on hero rings
-    window.addEventListener('scroll', () => {
-        const scrollY = window.scrollY;
-        if (scrollY < window.innerHeight) {
-            const rings = document.querySelectorAll('.hero-ring');
-            rings.forEach((ring, i) => {
-                ring.style.transform = `translate(-50%, -50%) rotate(${scrollY * (0.02 + i * 0.01)}deg)`;
-            });
-        }
-    });
-</script>
 
 </body>
 </html>
