@@ -1,0 +1,1640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURUM - Luxury Restaurant Brand Identity</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Montserrat:wght@200;300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold: #C9A96E;
+            --gold-light: #D4BC8B;
+            --gold-dark: #A8853C;
+            --black: #0A0A0A;
+            --black-soft: #1A1A1A;
+            --black-card: #111111;
+            --charcoal: #2A2A2A;
+            --cream: #F5F0E8;
+            --cream-dark: #E8DFD0;
+            --white: #FAFAFA;
+            --burgundy: #6B1D2A;
+            --burgundy-light: #8B2D3A;
+            --olive: #4A5A3C;
+            --sage: #8B9A7B;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--black);
+            color: var(--cream);
+            overflow-x: hidden;
+        }
+
+        /* ─── Navigation ─── */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(180deg, rgba(10,10,10,0.95) 0%, transparent 100%);
+            transition: background 0.3s;
+        }
+
+        nav.scrolled {
+            background: rgba(10, 10, 10, 0.98);
+            backdrop-filter: blur(20px);
+        }
+
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            letter-spacing: 6px;
+            color: var(--gold);
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--cream);
+            text-decoration: none;
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 300;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        /* ─── Sections ─── */
+        section {
+            min-height: 100vh;
+            padding: 120px 80px;
+            position: relative;
+        }
+
+        .section-label {
+            font-size: 10px;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 12px;
+            font-weight: 400;
+        }
+
+        .section-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 120px;
+            font-weight: 300;
+            color: rgba(201, 169, 110, 0.06);
+            position: absolute;
+            top: 80px;
+            right: 80px;
+            line-height: 1;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 400;
+        }
+
+        h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 300;
+            font-size: 48px;
+            line-height: 1.2;
+            margin-bottom: 30px;
+        }
+
+        h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 400;
+            font-size: 28px;
+            margin-bottom: 16px;
+        }
+
+        p {
+            font-weight: 300;
+            font-size: 15px;
+            line-height: 1.8;
+            color: rgba(245, 240, 232, 0.7);
+            max-width: 600px;
+        }
+
+        /* ─── Hero / Cover ─── */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: var(--black);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(201, 169, 110, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-ornament {
+            width: 60px;
+            height: 1px;
+            background: var(--gold);
+            margin: 0 auto 40px;
+            position: relative;
+        }
+
+        .hero-ornament::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 7px;
+            height: 7px;
+            border: 1px solid var(--gold);
+            transform: translateX(-50%) rotate(45deg);
+        }
+
+        .hero-pre {
+            font-size: 11px;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        .hero h1 {
+            font-size: 96px;
+            letter-spacing: 20px;
+            text-transform: uppercase;
+            color: var(--cream);
+            margin-bottom: 20px;
+            line-height: 1;
+        }
+
+        .hero-tagline {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 22px;
+            font-style: italic;
+            font-weight: 300;
+            color: var(--gold-light);
+            letter-spacing: 4px;
+            margin-bottom: 50px;
+        }
+
+        .hero-sub {
+            font-size: 11px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            font-weight: 300;
+            color: rgba(245, 240, 232, 0.4);
+        }
+
+        .hero-border {
+            position: absolute;
+            top: 40px;
+            left: 40px;
+            right: 40px;
+            bottom: 40px;
+            border: 1px solid rgba(201, 169, 110, 0.15);
+            pointer-events: none;
+        }
+
+        .hero-corner {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+        }
+
+        .hero-corner::before,
+        .hero-corner::after {
+            content: '';
+            position: absolute;
+            background: var(--gold);
+        }
+
+        .hero-corner--tl { top: -1px; left: -1px; }
+        .hero-corner--tl::before { top: 0; left: 0; width: 30px; height: 1px; }
+        .hero-corner--tl::after { top: 0; left: 0; width: 1px; height: 30px; }
+
+        .hero-corner--tr { top: -1px; right: -1px; }
+        .hero-corner--tr::before { top: 0; right: 0; width: 30px; height: 1px; }
+        .hero-corner--tr::after { top: 0; right: 0; width: 1px; height: 30px; }
+
+        .hero-corner--bl { bottom: -1px; left: -1px; }
+        .hero-corner--bl::before { bottom: 0; left: 0; width: 30px; height: 1px; }
+        .hero-corner--bl::after { bottom: 0; left: 0; width: 1px; height: 30px; }
+
+        .hero-corner--br { bottom: -1px; right: -1px; }
+        .hero-corner--br::before { bottom: 0; right: 0; width: 30px; height: 1px; }
+        .hero-corner--br::after { bottom: 0; right: 0; width: 1px; height: 30px; }
+
+        /* ─── Brand Story ─── */
+        .brand-story {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            background: var(--black);
+        }
+
+        .brand-story-visual {
+            height: 500px;
+            background: linear-gradient(135deg, var(--charcoal) 0%, var(--black-soft) 100%);
+            border: 1px solid rgba(201, 169, 110, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .brand-story-visual::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            bottom: 20px;
+            border: 1px solid rgba(201, 169, 110, 0.08);
+        }
+
+        .monogram {
+            font-family: 'Playfair Display', serif;
+            font-size: 180px;
+            font-weight: 400;
+            color: var(--gold);
+            opacity: 0.15;
+            position: absolute;
+        }
+
+        .brand-story-visual .logo-display {
+            z-index: 1;
+            text-align: center;
+        }
+
+        .logo-display .logo-main {
+            font-family: 'Playfair Display', serif;
+            font-size: 56px;
+            letter-spacing: 16px;
+            color: var(--gold);
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .logo-display .logo-divider {
+            width: 40px;
+            height: 1px;
+            background: var(--gold);
+            margin: 12px auto;
+        }
+
+        .logo-display .logo-sub {
+            font-size: 10px;
+            letter-spacing: 10px;
+            text-transform: uppercase;
+            color: var(--gold-light);
+            font-weight: 300;
+        }
+
+        /* ─── Color Palette ─── */
+        .palette-section {
+            background: var(--black-soft);
+        }
+
+        .palette-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .color-card {
+            text-align: center;
+        }
+
+        .color-swatch {
+            width: 100%;
+            aspect-ratio: 1;
+            border-radius: 0;
+            margin-bottom: 20px;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .color-swatch::after {
+            content: '';
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            right: 12px;
+            bottom: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .color-name {
+            font-size: 12px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--cream);
+            margin-bottom: 6px;
+            font-weight: 400;
+        }
+
+        .color-hex {
+            font-size: 12px;
+            color: rgba(245, 240, 232, 0.4);
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        /* ─── Typography ─── */
+        .typo-section {
+            background: var(--black);
+        }
+
+        .typo-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            margin-top: 60px;
+        }
+
+        .typo-card {
+            padding: 50px;
+            background: var(--black-card);
+            border: 1px solid rgba(201, 169, 110, 0.1);
+        }
+
+        .typo-label {
+            font-size: 10px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 30px;
+            font-weight: 400;
+        }
+
+        .typo-display {
+            font-size: 64px;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            color: var(--cream);
+        }
+
+        .typo-display.serif {
+            font-family: 'Playfair Display', serif;
+            font-weight: 400;
+        }
+
+        .typo-display.body-font {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 300;
+            font-size: 56px;
+        }
+
+        .typo-specimen {
+            font-size: 14px;
+            line-height: 2;
+            color: rgba(245, 240, 232, 0.5);
+            font-weight: 300;
+        }
+
+        .typo-weights {
+            margin-top: 30px;
+            display: flex;
+            gap: 30px;
+        }
+
+        .typo-weight {
+            font-size: 24px;
+            color: rgba(245, 240, 232, 0.3);
+        }
+
+        .typo-weight span {
+            display: block;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-top: 8px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 300;
+        }
+
+        /* ─── Logo Variations ─── */
+        .logo-section {
+            background: var(--black-soft);
+        }
+
+        .logo-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .logo-variant {
+            aspect-ratio: 4/3;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(201, 169, 110, 0.1);
+            position: relative;
+            padding: 40px;
+        }
+
+        .logo-variant-dark {
+            background: var(--black);
+        }
+
+        .logo-variant-light {
+            background: var(--cream);
+        }
+
+        .logo-variant-gold {
+            background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+        }
+
+        .logo-variant .variant-label {
+            position: absolute;
+            bottom: 16px;
+            font-size: 9px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 400;
+        }
+
+        .logo-variant-dark .variant-label { color: rgba(245, 240, 232, 0.3); }
+        .logo-variant-light .variant-label { color: rgba(10, 10, 10, 0.3); }
+        .logo-variant-gold .variant-label { color: rgba(255, 255, 255, 0.5); }
+
+        .logo-variant .lv-text {
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 12px;
+            text-transform: uppercase;
+            font-size: 36px;
+        }
+
+        .logo-variant .lv-line {
+            width: 30px;
+            height: 1px;
+            margin: 10px 0;
+        }
+
+        .logo-variant .lv-sub {
+            font-size: 8px;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            font-weight: 300;
+        }
+
+        .logo-variant-dark .lv-text { color: var(--gold); }
+        .logo-variant-dark .lv-line { background: var(--gold); }
+        .logo-variant-dark .lv-sub { color: var(--gold-light); }
+
+        .logo-variant-light .lv-text { color: var(--black); }
+        .logo-variant-light .lv-line { background: var(--black); }
+        .logo-variant-light .lv-sub { color: var(--charcoal); }
+
+        .logo-variant-gold .lv-text { color: var(--white); }
+        .logo-variant-gold .lv-line { background: var(--white); }
+        .logo-variant-gold .lv-sub { color: rgba(255, 255, 255, 0.8); }
+
+        /* ─── Brand Pattern ─── */
+        .pattern-section {
+            background: var(--black);
+        }
+
+        .pattern-showcase {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .pattern-box {
+            height: 350px;
+            border: 1px solid rgba(201, 169, 110, 0.1);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .pattern-box .pattern-label {
+            position: absolute;
+            bottom: 16px;
+            left: 20px;
+            font-size: 9px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: rgba(245, 240, 232, 0.3);
+        }
+
+        .pattern-geometric {
+            background: var(--black-card);
+            background-image:
+                repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 49px,
+                    rgba(201, 169, 110, 0.06) 49px,
+                    rgba(201, 169, 110, 0.06) 50px
+                ),
+                repeating-linear-gradient(
+                    90deg,
+                    transparent,
+                    transparent 49px,
+                    rgba(201, 169, 110, 0.06) 49px,
+                    rgba(201, 169, 110, 0.06) 50px
+                );
+        }
+
+        .pattern-geometric::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(45deg);
+            width: 150px;
+            height: 150px;
+            border: 1px solid rgba(201, 169, 110, 0.2);
+        }
+
+        .pattern-geometric::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(45deg);
+            width: 100px;
+            height: 100px;
+            border: 1px solid rgba(201, 169, 110, 0.15);
+        }
+
+        .pattern-art-deco {
+            background: var(--black-card);
+            background-image:
+                repeating-linear-gradient(
+                    60deg,
+                    transparent,
+                    transparent 20px,
+                    rgba(201, 169, 110, 0.04) 20px,
+                    rgba(201, 169, 110, 0.04) 21px
+                ),
+                repeating-linear-gradient(
+                    -60deg,
+                    transparent,
+                    transparent 20px,
+                    rgba(201, 169, 110, 0.04) 20px,
+                    rgba(201, 169, 110, 0.04) 21px
+                );
+        }
+
+        .pattern-art-deco-inner {
+            width: 200px;
+            height: 200px;
+            position: relative;
+        }
+
+        .pattern-art-deco-inner::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            border: 1px solid rgba(201, 169, 110, 0.2);
+            border-radius: 50%;
+        }
+
+        .pattern-art-deco-inner::after {
+            content: '';
+            position: absolute;
+            top: 25%; left: 25%; right: 25%; bottom: 25%;
+            border: 1px solid rgba(201, 169, 110, 0.15);
+            border-radius: 50%;
+        }
+
+        /* ─── Mockups / Applications ─── */
+        .mockup-section {
+            background: var(--black-soft);
+        }
+
+        .mockup-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .mockup-card {
+            background: var(--black-card);
+            border: 1px solid rgba(201, 169, 110, 0.1);
+            overflow: hidden;
+        }
+
+        .mockup-preview {
+            aspect-ratio: 4/3;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mockup-info {
+            padding: 24px;
+        }
+
+        .mockup-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 20px;
+            font-weight: 400;
+            color: var(--cream);
+            margin-bottom: 8px;
+        }
+
+        .mockup-desc {
+            font-size: 12px;
+            color: rgba(245, 240, 232, 0.4);
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        /* Business Card Mockup */
+        .bcard-mockup {
+            background: var(--charcoal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+        }
+
+        .bcard {
+            width: 85%;
+            aspect-ratio: 1.75;
+            background: var(--black);
+            border: 1px solid rgba(201, 169, 110, 0.2);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            transform: perspective(800px) rotateY(-5deg) rotateX(2deg);
+        }
+
+        .bcard-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            letter-spacing: 8px;
+            color: var(--gold);
+            text-transform: uppercase;
+        }
+
+        .bcard-line {
+            width: 20px;
+            height: 1px;
+            background: var(--gold);
+            margin: 8px 0;
+        }
+
+        .bcard-sub {
+            font-size: 6px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--gold-light);
+            font-weight: 300;
+        }
+
+        .bcard-details {
+            margin-top: 16px;
+            text-align: center;
+        }
+
+        .bcard-details span {
+            display: block;
+            font-size: 6px;
+            letter-spacing: 2px;
+            color: rgba(245, 240, 232, 0.4);
+            font-weight: 300;
+            line-height: 2;
+        }
+
+        /* Menu Mockup */
+        .menu-mockup {
+            background: var(--charcoal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+        }
+
+        .menu-card {
+            width: 80%;
+            background: var(--cream);
+            padding: 30px 24px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .menu-header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid rgba(10, 10, 10, 0.1);
+        }
+
+        .menu-header-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 16px;
+            letter-spacing: 6px;
+            color: var(--black);
+            text-transform: uppercase;
+        }
+
+        .menu-header-sub {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 11px;
+            font-style: italic;
+            color: var(--gold-dark);
+            margin-top: 4px;
+            letter-spacing: 2px;
+        }
+
+        .menu-section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 14px;
+            color: var(--gold-dark);
+            text-align: center;
+            margin: 16px 0 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 4px 0;
+        }
+
+        .menu-item-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 11px;
+            color: var(--black);
+            font-weight: 500;
+        }
+
+        .menu-item-dots {
+            flex: 1;
+            border-bottom: 1px dotted rgba(10, 10, 10, 0.15);
+            margin: 0 8px;
+            position: relative;
+            top: -3px;
+        }
+
+        .menu-item-price {
+            font-size: 10px;
+            color: var(--gold-dark);
+            font-weight: 400;
+        }
+
+        /* Signage Mockup */
+        .signage-mockup {
+            background: linear-gradient(180deg, #1a1510 0%, var(--charcoal) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .signage-mockup::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at center top, rgba(201, 169, 110, 0.1) 0%, transparent 60%);
+        }
+
+        .signage {
+            text-align: center;
+            z-index: 1;
+        }
+
+        .signage-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            letter-spacing: 14px;
+            color: var(--gold);
+            text-transform: uppercase;
+            text-shadow: 0 0 40px rgba(201, 169, 110, 0.3), 0 0 80px rgba(201, 169, 110, 0.1);
+        }
+
+        .signage-divider {
+            width: 50px;
+            height: 1px;
+            background: var(--gold);
+            margin: 12px auto;
+            box-shadow: 0 0 10px rgba(201, 169, 110, 0.3);
+        }
+
+        .signage-sub {
+            font-size: 9px;
+            letter-spacing: 10px;
+            text-transform: uppercase;
+            color: var(--gold-light);
+            font-weight: 300;
+        }
+
+        /* ─── Brand Elements Row ─── */
+        .elements-section {
+            background: var(--black);
+        }
+
+        .elements-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .element-card {
+            background: var(--black-card);
+            border: 1px solid rgba(201, 169, 110, 0.08);
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .element-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 24px;
+            position: relative;
+        }
+
+        .element-card h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 20px;
+            font-weight: 400;
+            color: var(--cream);
+            margin-bottom: 12px;
+        }
+
+        .element-card p {
+            font-size: 12px;
+            color: rgba(245, 240, 232, 0.4);
+            line-height: 1.7;
+            max-width: 100%;
+            margin: 0 auto;
+        }
+
+        /* SVG icons via CSS shapes */
+        .icon-diamond {
+            width: 30px;
+            height: 30px;
+            border: 1px solid var(--gold);
+            transform: rotate(45deg);
+            margin: 15px auto;
+        }
+
+        .icon-circle {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--gold);
+            border-radius: 50%;
+            margin: 10px auto;
+            position: relative;
+        }
+
+        .icon-circle::before {
+            content: '';
+            position: absolute;
+            top: 8px; left: 8px; right: 8px; bottom: 8px;
+            border: 1px solid rgba(201, 169, 110, 0.4);
+            border-radius: 50%;
+        }
+
+        .icon-lines {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            align-items: center;
+            margin: 12px auto;
+        }
+
+        .icon-lines span {
+            height: 1px;
+            background: var(--gold);
+        }
+
+        .icon-lines span:nth-child(1) { width: 20px; }
+        .icon-lines span:nth-child(2) { width: 35px; }
+        .icon-lines span:nth-child(3) { width: 25px; }
+        .icon-lines span:nth-child(4) { width: 15px; }
+
+        .icon-grid-shape {
+            display: grid;
+            grid-template-columns: repeat(3, 10px);
+            gap: 4px;
+            margin: 12px auto;
+            width: fit-content;
+        }
+
+        .icon-grid-shape span {
+            width: 10px;
+            height: 10px;
+            border: 1px solid var(--gold);
+        }
+
+        /* ─── Photography Style ─── */
+        .photo-section {
+            background: var(--black-soft);
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            grid-template-rows: 250px 250px;
+            gap: 20px;
+            margin-top: 60px;
+        }
+
+        .photo-tile {
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(201, 169, 110, 0.08);
+        }
+
+        .photo-tile-content {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 18px;
+            font-style: italic;
+            color: rgba(245, 240, 232, 0.3);
+        }
+
+        .photo-tile:nth-child(1) {
+            grid-row: 1 / 3;
+            background: linear-gradient(135deg, #1a1510 0%, #2a2015 50%, #1a1510 100%);
+        }
+
+        .photo-tile:nth-child(2) {
+            background: linear-gradient(135deg, var(--charcoal) 0%, #252520 100%);
+        }
+
+        .photo-tile:nth-child(3) {
+            background: linear-gradient(135deg, #201515 0%, #2a1a1a 100%);
+        }
+
+        .photo-tile:nth-child(4) {
+            background: linear-gradient(135deg, #151a15 0%, #1a251a 100%);
+        }
+
+        .photo-tile:nth-child(5) {
+            background: linear-gradient(135deg, #1a1a1a 0%, var(--charcoal) 100%);
+        }
+
+        .photo-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 16px;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+        }
+
+        .photo-overlay span {
+            font-size: 9px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold-light);
+            font-weight: 300;
+        }
+
+        /* ─── Brand Guidelines Summary ─── */
+        .guidelines-section {
+            background: var(--black);
+        }
+
+        .guidelines-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .guideline-block {
+            padding: 40px;
+            background: var(--black-card);
+            border: 1px solid rgba(201, 169, 110, 0.08);
+            border-left: 2px solid var(--gold);
+        }
+
+        .guideline-block h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 22px;
+            font-weight: 400;
+            color: var(--cream);
+            margin-bottom: 16px;
+        }
+
+        .guideline-block ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .guideline-block li {
+            font-size: 13px;
+            color: rgba(245, 240, 232, 0.5);
+            font-weight: 300;
+            line-height: 2.2;
+            padding-left: 16px;
+            position: relative;
+        }
+
+        .guideline-block li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            width: 5px;
+            height: 1px;
+            background: var(--gold);
+        }
+
+        /* ─── Footer ─── */
+        .footer {
+            text-align: center;
+            padding: 80px;
+            background: var(--black);
+            border-top: 1px solid rgba(201, 169, 110, 0.08);
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            letter-spacing: 12px;
+            color: var(--gold);
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .footer-tagline {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 18px;
+            font-style: italic;
+            color: var(--gold-light);
+            letter-spacing: 3px;
+            margin-bottom: 40px;
+        }
+
+        .footer-line {
+            width: 40px;
+            height: 1px;
+            background: rgba(201, 169, 110, 0.3);
+            margin: 0 auto 40px;
+        }
+
+        .footer-credits {
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: rgba(245, 240, 232, 0.2);
+            font-weight: 300;
+        }
+
+        /* ─── Scroll Animations ─── */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ─── Responsive ─── */
+        @media (max-width: 1024px) {
+            section { padding: 80px 40px; }
+            .hero h1 { font-size: 56px; letter-spacing: 12px; }
+            .brand-story { grid-template-columns: 1fr; }
+            .palette-grid { grid-template-columns: repeat(3, 1fr); }
+            .typo-grid { grid-template-columns: 1fr; }
+            .logo-grid { grid-template-columns: repeat(2, 1fr); }
+            .mockup-grid { grid-template-columns: 1fr; }
+            .elements-grid { grid-template-columns: repeat(2, 1fr); }
+            .photo-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+            .photo-tile:nth-child(1) { grid-row: auto; }
+            .guidelines-grid { grid-template-columns: 1fr; }
+            .section-number { font-size: 80px; }
+        }
+
+        @media (max-width: 640px) {
+            nav { padding: 16px 24px; }
+            .nav-links { display: none; }
+            section { padding: 60px 24px; }
+            .hero h1 { font-size: 36px; letter-spacing: 8px; }
+            .hero-tagline { font-size: 16px; }
+            h2 { font-size: 32px; }
+            .palette-grid { grid-template-columns: repeat(2, 1fr); }
+            .elements-grid { grid-template-columns: 1fr; }
+            .section-number { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-logo">Aurum</div>
+        <ul class="nav-links">
+            <li><a href="#story">Brand Story</a></li>
+            <li><a href="#palette">Palette</a></li>
+            <li><a href="#typography">Typography</a></li>
+            <li><a href="#logo">Logo</a></li>
+            <li><a href="#applications">Applications</a></li>
+            <li><a href="#guidelines">Guidelines</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero / Cover Page -->
+    <section class="hero">
+        <div class="hero-border">
+            <div class="hero-corner hero-corner--tl"></div>
+            <div class="hero-corner hero-corner--tr"></div>
+            <div class="hero-corner hero-corner--bl"></div>
+            <div class="hero-corner hero-corner--br"></div>
+        </div>
+        <div class="hero-ornament"></div>
+        <div class="hero-pre">Brand Identity Presentation</div>
+        <h1>AURUM</h1>
+        <div class="hero-tagline">Fine Dining &amp; Culinary Excellence</div>
+        <div class="hero-sub">Luxury Restaurant Brand Identity &bull; 2026</div>
+    </section>
+
+    <!-- Brand Story -->
+    <section class="brand-story" id="story">
+        <span class="section-number">01</span>
+        <div class="brand-story-visual">
+            <span class="monogram">A</span>
+            <div class="logo-display">
+                <span class="logo-main">Aurum</span>
+                <div class="logo-divider"></div>
+                <span class="logo-sub">Fine Dining</span>
+            </div>
+        </div>
+        <div class="fade-up">
+            <div class="section-label">The Brand</div>
+            <h2>Where Culinary Art Meets Timeless Elegance</h2>
+            <p>
+                Aurum, Latin for "gold," represents the pinnacle of dining excellence.
+                Every element of the brand has been meticulously crafted to evoke a sense
+                of refined luxury, from the warm gold palette to the elegant serif typography.
+            </p>
+            <br>
+            <p>
+                The brand identity draws inspiration from Art Deco geometry, classical
+                European fine dining, and the warmth of candlelit evenings. It speaks to
+                discerning guests who seek not just a meal, but a transcendent experience.
+            </p>
+        </div>
+    </section>
+
+    <!-- Color Palette -->
+    <section class="palette-section" id="palette">
+        <span class="section-number">02</span>
+        <div class="fade-up">
+            <div class="section-label">Color Palette</div>
+            <h2>A Language of Warmth &amp; Sophistication</h2>
+            <p>
+                The palette balances deep, intimate blacks with warm golds and organic
+                earth tones, evoking candlelit elegance and culinary richness.
+            </p>
+        </div>
+        <div class="palette-grid fade-up">
+            <div class="color-card">
+                <div class="color-swatch" style="background: #C9A96E;"></div>
+                <div class="color-name">Aurum Gold</div>
+                <div class="color-hex">#C9A96E</div>
+            </div>
+            <div class="color-card">
+                <div class="color-swatch" style="background: #0A0A0A;"></div>
+                <div class="color-name">Obsidian</div>
+                <div class="color-hex">#0A0A0A</div>
+            </div>
+            <div class="color-card">
+                <div class="color-swatch" style="background: #F5F0E8;"></div>
+                <div class="color-name">Ivory Cream</div>
+                <div class="color-hex">#F5F0E8</div>
+            </div>
+            <div class="color-card">
+                <div class="color-swatch" style="background: #6B1D2A;"></div>
+                <div class="color-name">Burgundy</div>
+                <div class="color-hex">#6B1D2A</div>
+            </div>
+            <div class="color-card">
+                <div class="color-swatch" style="background: #4A5A3C;"></div>
+                <div class="color-name">Olive Garden</div>
+                <div class="color-hex">#4A5A3C</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Typography -->
+    <section class="typo-section" id="typography">
+        <span class="section-number">03</span>
+        <div class="fade-up">
+            <div class="section-label">Typography</div>
+            <h2>Typefaces That Speak of Heritage</h2>
+            <p>
+                A curated pairing of display and body typefaces that balance
+                classical prestige with modern readability.
+            </p>
+        </div>
+        <div class="typo-grid fade-up">
+            <div class="typo-card">
+                <div class="typo-label">Primary / Display</div>
+                <div class="typo-display serif">Playfair<br>Display</div>
+                <div class="typo-specimen">
+                    ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>
+                    abcdefghijklmnopqrstuvwxyz<br>
+                    0123456789
+                </div>
+                <div class="typo-weights">
+                    <div class="typo-weight" style="font-family: 'Playfair Display', serif; font-weight: 400;">Ag <span>Regular</span></div>
+                    <div class="typo-weight" style="font-family: 'Playfair Display', serif; font-weight: 600;">Ag <span>SemiBold</span></div>
+                    <div class="typo-weight" style="font-family: 'Playfair Display', serif; font-weight: 700;">Ag <span>Bold</span></div>
+                </div>
+            </div>
+            <div class="typo-card">
+                <div class="typo-label">Secondary / Body</div>
+                <div class="typo-display body-font">Cormorant<br>Garamond</div>
+                <div class="typo-specimen">
+                    ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>
+                    abcdefghijklmnopqrstuvwxyz<br>
+                    0123456789
+                </div>
+                <div class="typo-weights">
+                    <div class="typo-weight" style="font-family: 'Cormorant Garamond', serif; font-weight: 300;">Ag <span>Light</span></div>
+                    <div class="typo-weight" style="font-family: 'Cormorant Garamond', serif; font-weight: 400;">Ag <span>Regular</span></div>
+                    <div class="typo-weight" style="font-family: 'Cormorant Garamond', serif; font-weight: 600;">Ag <span>SemiBold</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Logo Variations -->
+    <section class="logo-section" id="logo">
+        <span class="section-number">04</span>
+        <div class="fade-up">
+            <div class="section-label">Logo System</div>
+            <h2>Versatile Identity Across Contexts</h2>
+            <p>
+                The logo system adapts across dark, light, and accent backgrounds
+                while maintaining its refined character and legibility.
+            </p>
+        </div>
+        <div class="logo-grid fade-up">
+            <div class="logo-variant logo-variant-dark">
+                <span class="lv-text">Aurum</span>
+                <div class="lv-line"></div>
+                <span class="lv-sub">Fine Dining</span>
+                <span class="variant-label">Primary / Dark</span>
+            </div>
+            <div class="logo-variant logo-variant-light">
+                <span class="lv-text">Aurum</span>
+                <div class="lv-line"></div>
+                <span class="lv-sub">Fine Dining</span>
+                <span class="variant-label">Reversed / Light</span>
+            </div>
+            <div class="logo-variant logo-variant-gold">
+                <span class="lv-text">Aurum</span>
+                <div class="lv-line"></div>
+                <span class="lv-sub">Fine Dining</span>
+                <span class="variant-label">Gold Accent</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brand Patterns -->
+    <section class="pattern-section" id="patterns">
+        <span class="section-number">05</span>
+        <div class="fade-up">
+            <div class="section-label">Brand Patterns</div>
+            <h2>Signature Textures &amp; Motifs</h2>
+            <p>
+                Custom geometric patterns inspired by Art Deco architecture serve
+                as secondary brand elements across collateral and interiors.
+            </p>
+        </div>
+        <div class="pattern-showcase fade-up">
+            <div class="pattern-box pattern-geometric">
+                <span class="pattern-label">Geometric Grid</span>
+            </div>
+            <div class="pattern-box pattern-art-deco">
+                <div class="pattern-art-deco-inner"></div>
+                <span class="pattern-label">Art Deco Motif</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Applications / Mockups -->
+    <section class="mockup-section" id="applications">
+        <span class="section-number">06</span>
+        <div class="fade-up">
+            <div class="section-label">Brand Applications</div>
+            <h2>Identity in Context</h2>
+            <p>
+                The brand comes alive across touchpoints - from printed collateral
+                to environmental signage, every detail reinforces the luxury experience.
+            </p>
+        </div>
+        <div class="mockup-grid fade-up">
+            <!-- Business Card -->
+            <div class="mockup-card">
+                <div class="mockup-preview bcard-mockup">
+                    <div class="bcard">
+                        <div class="bcard-logo">Aurum</div>
+                        <div class="bcard-line"></div>
+                        <div class="bcard-sub">Fine Dining</div>
+                        <div class="bcard-details">
+                            <span>123 Gold Avenue, New York</span>
+                            <span>+1 (212) 555-0198</span>
+                            <span>reservations@aurum.com</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="mockup-info">
+                    <div class="mockup-title">Business Card</div>
+                    <div class="mockup-desc">Matte black stock with gold foil logo and blind embossed border detail</div>
+                </div>
+            </div>
+
+            <!-- Menu -->
+            <div class="mockup-card">
+                <div class="mockup-preview menu-mockup">
+                    <div class="menu-card">
+                        <div class="menu-header">
+                            <div class="menu-header-title">Aurum</div>
+                            <div class="menu-header-sub">Tasting Menu</div>
+                        </div>
+                        <div class="menu-section-title">First Course</div>
+                        <div class="menu-item">
+                            <span class="menu-item-name">Hamachi Crudo</span>
+                            <span class="menu-item-dots"></span>
+                            <span class="menu-item-price">36</span>
+                        </div>
+                        <div class="menu-item">
+                            <span class="menu-item-name">Foie Gras Torchon</span>
+                            <span class="menu-item-dots"></span>
+                            <span class="menu-item-price">42</span>
+                        </div>
+                        <div class="menu-section-title">Main Course</div>
+                        <div class="menu-item">
+                            <span class="menu-item-name">Wagyu A5 Tenderloin</span>
+                            <span class="menu-item-dots"></span>
+                            <span class="menu-item-price">185</span>
+                        </div>
+                        <div class="menu-item">
+                            <span class="menu-item-name">Truffle Risotto</span>
+                            <span class="menu-item-dots"></span>
+                            <span class="menu-item-price">68</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="mockup-info">
+                    <div class="mockup-title">Menu Design</div>
+                    <div class="mockup-desc">Cream cotton stock with gold accent typography and minimal elegant layout</div>
+                </div>
+            </div>
+
+            <!-- Signage -->
+            <div class="mockup-card">
+                <div class="mockup-preview signage-mockup">
+                    <div class="signage">
+                        <div class="signage-text">Aurum</div>
+                        <div class="signage-divider"></div>
+                        <div class="signage-sub">Fine Dining</div>
+                    </div>
+                </div>
+                <div class="mockup-info">
+                    <div class="mockup-title">Exterior Signage</div>
+                    <div class="mockup-desc">Backlit brushed brass lettering on dark facade with ambient gold glow</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brand Elements -->
+    <section class="elements-section">
+        <span class="section-number">07</span>
+        <div class="fade-up">
+            <div class="section-label">Brand Elements</div>
+            <h2>Design Principles</h2>
+            <p>
+                Four pillars define every creative decision within the Aurum brand system.
+            </p>
+        </div>
+        <div class="elements-grid fade-up">
+            <div class="element-card">
+                <div class="element-icon">
+                    <div class="icon-diamond"></div>
+                </div>
+                <h4>Precision</h4>
+                <p>Every detail is intentional. From kerning to color values, precision defines the brand.</p>
+            </div>
+            <div class="element-card">
+                <div class="element-icon">
+                    <div class="icon-circle"></div>
+                </div>
+                <h4>Timelessness</h4>
+                <p>Classic forms over trends. The identity should feel as relevant in a decade as today.</p>
+            </div>
+            <div class="element-card">
+                <div class="element-icon">
+                    <div class="icon-lines">
+                        <span></span><span></span><span></span><span></span>
+                    </div>
+                </div>
+                <h4>Restraint</h4>
+                <p>Luxury whispers. White space, muted palettes, and understated elegance over excess.</p>
+            </div>
+            <div class="element-card">
+                <div class="element-icon">
+                    <div class="icon-grid-shape">
+                        <span></span><span></span><span></span>
+                        <span></span><span></span><span></span>
+                        <span></span><span></span><span></span>
+                    </div>
+                </div>
+                <h4>Consistency</h4>
+                <p>A unified system across every touchpoint. Recognition builds trust and prestige.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Photography Direction -->
+    <section class="photo-section">
+        <span class="section-number">08</span>
+        <div class="fade-up">
+            <div class="section-label">Photography Direction</div>
+            <h2>Visual Mood &amp; Atmosphere</h2>
+            <p>
+                Photography should capture intimate, low-light environments with warm
+                tones, shallow depth of field, and a focus on texture and detail.
+            </p>
+        </div>
+        <div class="photo-grid fade-up">
+            <div class="photo-tile">
+                <div class="photo-tile-content">Ambient Interior</div>
+                <div class="photo-overlay"><span>Hero / Environment</span></div>
+            </div>
+            <div class="photo-tile">
+                <div class="photo-tile-content">Plated Dish</div>
+                <div class="photo-overlay"><span>Culinary Detail</span></div>
+            </div>
+            <div class="photo-tile">
+                <div class="photo-tile-content">Wine Pour</div>
+                <div class="photo-overlay"><span>Beverage</span></div>
+            </div>
+            <div class="photo-tile">
+                <div class="photo-tile-content">Herb Close-Up</div>
+                <div class="photo-overlay"><span>Ingredients</span></div>
+            </div>
+            <div class="photo-tile">
+                <div class="photo-tile-content">Table Setting</div>
+                <div class="photo-overlay"><span>Tablescaping</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brand Guidelines Summary -->
+    <section class="guidelines-section" id="guidelines">
+        <span class="section-number">09</span>
+        <div class="fade-up">
+            <div class="section-label">Brand Guidelines</div>
+            <h2>Rules of Engagement</h2>
+            <p>
+                Essential guidelines to ensure the Aurum brand is applied
+                consistently across all media and touchpoints.
+            </p>
+        </div>
+        <div class="guidelines-grid fade-up">
+            <div class="guideline-block">
+                <h4>Logo Usage</h4>
+                <ul>
+                    <li>Minimum clear space: 1x height of the "A" on all sides</li>
+                    <li>Never stretch, rotate, or add effects to the logo</li>
+                    <li>Use only approved color combinations</li>
+                    <li>Minimum size: 30mm wide for print, 120px for digital</li>
+                </ul>
+            </div>
+            <div class="guideline-block">
+                <h4>Color Application</h4>
+                <ul>
+                    <li>Primary palette: Gold on Black for most applications</li>
+                    <li>Secondary palette: Black on Cream for menus and print</li>
+                    <li>Accent colors (Burgundy, Olive) used sparingly at max 15%</li>
+                    <li>Never use gold on light backgrounds without sufficient contrast</li>
+                </ul>
+            </div>
+            <div class="guideline-block">
+                <h4>Typography Rules</h4>
+                <ul>
+                    <li>Headlines: Playfair Display, always uppercase with tracking</li>
+                    <li>Subheads: Cormorant Garamond, sentence case or italic</li>
+                    <li>Body: Montserrat Light (300) for clean readability</li>
+                    <li>Never use more than two typefaces in a single composition</li>
+                </ul>
+            </div>
+            <div class="guideline-block">
+                <h4>Tone of Voice</h4>
+                <ul>
+                    <li>Sophisticated but warm, never pretentious</li>
+                    <li>Concise and intentional - every word earns its place</li>
+                    <li>Evocative language that engages the senses</li>
+                    <li>First person plural ("we") to create intimacy</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-logo">Aurum</div>
+        <div class="footer-tagline">Fine Dining & Culinary Excellence</div>
+        <div class="footer-line"></div>
+        <div class="footer-credits">Brand Identity &bull; Confidential &bull; 2026</div>
+    </footer>
+
+    <script>
+        // Navbar scroll behavior
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 100);
+        });
+
+        // Intersection Observer for fade-up animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+        // Smooth scroll for nav links
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const target = document.querySelector(link.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+
+</body>
+</html>
